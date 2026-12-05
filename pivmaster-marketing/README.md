@@ -35,27 +35,18 @@ npm test              # 48 тестов, включая приёмку MVP §11
 
 Агент **не** считает цифры «в уме» и **не** запускает KilBil/пуши сам — только советы, журнал и заявки.
 
-## Установка на VPS с MacBook
+## Установка / обновление на VPS
 
-Готовый архив: `pivmaster-marketing-vps.zip` (содержит `install.sh` + инструкцию).
+- Первая установка: [`INSTALL-VPS.md`](./INSTALL-VPS.md), архив `pivmaster-marketing-vps.zip`
+- **Обновление уже стоящего сайта:** архив `pivmaster-update.zip` → [`UPDATE.md`](./UPDATE.md)
 
-Подробно: [`INSTALL-VPS.md`](./INSTALL-VPS.md).
-
-Кратко с Mac:
-
-```bash
-unzip pivmaster-marketing-vps.zip -d pivmaster-install && cd pivmaster-install
-./deploy-from-mac.sh root@ВАШ_ХОСТ ВАШ_ДОМЕН
-```
-
-Или вручную:
+На сервере (архив уже в `/root`):
 
 ```bash
-scp install.sh root@ВАШ_ХОСТ:/root/install-pivmaster.sh
-ssh -t root@ВАШ_ХОСТ 'bash /root/install-pivmaster.sh ВАШ_ДОМЕН --disable-broken-maket'
+cd /root && unzip -o pivmaster-update.zip && bash update.sh
 ```
 
-После установки: `https://ВАШ_ДОМЕН/marketing/`
+После: `https://ВАШ_ДОМЕН/marketing/`
 
 ## Установка в кабинет
 
