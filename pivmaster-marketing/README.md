@@ -35,9 +35,31 @@ npm test              # 48 тестов, включая приёмку MVP §11
 
 Агент **не** считает цифры «в уме» и **не** запускает KilBil/пуши сам — только советы, журнал и заявки.
 
+## Установка на VPS с MacBook
+
+Готовый архив: `pivmaster-marketing-vps.zip` (содержит `install.sh` + инструкцию).
+
+Подробно: [`INSTALL-VPS.md`](./INSTALL-VPS.md).
+
+Кратко с Mac:
+
+```bash
+unzip pivmaster-marketing-vps.zip -d pivmaster-install && cd pivmaster-install
+./deploy-from-mac.sh root@ВАШ_ХОСТ ВАШ_ДОМЕН
+```
+
+Или вручную:
+
+```bash
+scp install.sh root@ВАШ_ХОСТ:/root/install-pivmaster.sh
+ssh -t root@ВАШ_ХОСТ 'bash /root/install-pivmaster.sh ВАШ_ДОМЕН --disable-broken-maket'
+```
+
+После установки: `https://ВАШ_ДОМЕН/marketing/`
+
 ## Установка в кабинет
 
-См. прежние инструкции по JWT, `MARKETING_BASE_PATH`, PVBD MCP и витрине ниже по файлу / в `install.sh`.
+JWT, `MARKETING_BASE_PATH`, PVBD MCP и витрина — в `install.sh` и env `/etc/pivmaster-marketing/marketing.env`.
 
 ```bash
 npm run import -- examples/feed.json
