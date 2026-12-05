@@ -57,6 +57,25 @@ patch('ufa-demo', {
   revenuePerBuyer: demo.revenuePerBuyer,
 });
 
+/** Локальный реестр для демо-точек без своей выгрузки площадок. */
+function localizePlatforms(city) {
+  return {
+    groups: demo.groups.map(g => ({...g, city, name: g.name.replace('Уфа', city)})),
+    bloggers: demo.bloggers.map(b => ({...b, city})),
+    ideas: demo.ideas,
+    conversion: demo.conversion,
+    revenuePerBuyer: demo.revenuePerBuyer,
+    margin: demo.margin ?? 0.38,
+  };
+}
+for (const id of ['buzdyak', 'mikhailovka']) {
+  const current = readStore(id);
+  if (!current) continue;
+  if ((current.groups?.length ?? 0) === 0 || (current.bloggers?.length ?? 0) === 0) {
+    patch(id, localizePlatforms(current.city || id));
+  }
+}
+
 const report = summarize(push);
 await mkdir(dirname(reportFile), {recursive: true, mode: 0o700});
 const tmp = reportFile + '.seed';

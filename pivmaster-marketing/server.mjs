@@ -99,8 +99,18 @@ async function parse(req){
 
 function guestStore(store){
   const enriched=enrichStore(store);
-  const {id,name,city,asOf,metrics,mcp,analytics}=projectMcpStore(enriched);
-  return {id,name,city,asOf,metrics,mcp,analytics,demo:Boolean(store.demo||demoEnabled),daily:[],segments:[],promos:[],campaigns:[],codes:[],ideas:[],groups:[],bloggers:(store.bloggers??[]).filter(row=>Number.isFinite(row.adult)&&row.adult>=80),notifications:[],estimates:{}};
+  const view=projectMcpStore(enriched);
+  const adultBloggers=(store.bloggers??[]).filter(row=>Number.isFinite(row.adult)&&row.adult>=80);
+  // Гость видит витрину и реестр площадок (без ПДн). Раньше groups=[] ломал «Подобрать».
+  return {
+    id:view.id,name:view.name,city:view.city,asOf:view.asOf,metrics:view.metrics,mcp:view.mcp,analytics:view.analytics,
+    demo:Boolean(store.demo||demoEnabled),
+    margin:store.margin,conversion:store.conversion,revenuePerBuyer:store.revenuePerBuyer,
+    revenueMonth:store.revenueMonth,budgetRate:store.budgetRate,spent:store.spent,
+    daily:[],segments:store.segments??[],promos:store.promos??[],campaigns:store.campaigns??[],
+    codes:store.codes??[],ideas:store.ideas??[],groups:store.groups??[],bloggers:adultBloggers,
+    notifications:[],estimates:store.estimates??{},
+  };
 }
 
 function storePayload(store){

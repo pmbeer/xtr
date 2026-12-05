@@ -479,7 +479,29 @@ const actions={
     const i=store.ideas.find(x=>x.name===name);
     if(i)show(i.name,detail([['Формат',i.format],['Хронометраж',i.seconds+' с'],['Роликов',i.videos],['ROMI',signed(i.romi)]])+'<ol class="pm-list">'+i.steps.map(x=>'<li>'+h(x)+'</li>').join('')+'</ol>');
   },
-  filters:()=>show('Параметры подбора',field('Бюджет на пост ВК, ₽','group',budgetGroup,'number')+field('Бюджет на блогера, ₽','blogger',budgetBlogger,'number')+field('Площадка блогера','platform',platform,['Все площадки',...platforms],{wide:true}),{label:'Подобрать',save:input=>{budgetGroup=Number(input.group);budgetBlogger=Number(input.blogger);platform=input.platform;dialog.close();render();}}),
+  filters:()=>show('Параметры подбора',
+    field('Бюджет на пост ВК, ₽','groupBudget',budgetGroup,'number')+
+    field('Бюджет на блогера, ₽','bloggerBudget',budgetBlogger,'number')+
+    field('Площадка блогера','platform',platform,['Все площадки',...platforms],{wide:true})+
+    '<div class="pm-callout pm-field-wide">Подбор идёт по реестру площадок этой точки (город «'+h(store.city)+'»). Живой VK API в MVP не вызывается — нужны загруженные группы и блогеры.</div>',
+    {label:'Подобрать',save:input=>{
+      const nextGroup=Number(String(input.groupBudget??'').replace(',','.'));
+      const nextBlogger=Number(String(input.bloggerBudget??'').replace(',','.'));
+      if(!Number.isFinite(nextGroup)||nextGroup<0)throw new Error('Проверьте бюджет на пост ВК.');
+      if(!Number.isFinite(nextBlogger)||nextBlogger<0)throw new Error('Проверьте бюджет на блогера.');
+      budgetGroup=nextGroup;
+      budgetBlogger=nextBlogger;
+      platform=input.platform||'Все площадки';
+      const groupsFound=findPlatforms(store,'groups',budgetGroup).length;
+      const bloggersFound=findPlatforms(store,'bloggers',budgetBlogger,platform).filter(row=>!row.rejected).length;
+      dialog.close();
+      render();
+      if(!groupsFound&&!bloggersFound){
+        notify('Под эти параметры в реестре «'+store.city+'» никого нет. Загрузите группы/блогеров для города или увеличьте бюджет.');
+      }else{
+        notify('Подобрано: групп ВК — '+groupsFound+', блогеров — '+bloggersFound+'.');
+      }
+    }}),
   push:pushForm,'download-push':()=>{
     const url=URL.createObjectURL(new Blob([$('textarea[name=copy]',dialog).value],{type:'text/plain;charset=utf-8'}));
     const a=document.createElement('a');a.href=url;a.download='push-request.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
