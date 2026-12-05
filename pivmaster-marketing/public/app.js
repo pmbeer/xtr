@@ -209,7 +209,7 @@ function renderPushReports(){
 function renderFunnel(){
   const f=store.analytics?.funnel;
   if(!f)return panel('Воронка новых покупателей',blank('Нет данных воронки. Нажмите «Синхронизировать KilBil» или дождитесь PVBD MCP / когортной выгрузки.'))+
-    (write||true? '<div class="pm-inline" style="margin-top:12px">'+button('Синхронизировать KilBil','sync-kilbil')+'</div>':'');
+    '<div class="pm-inline" style="margin-top:12px">'+button('Синхронизировать KilBil','sync-kilbil')+'</div>';
   const rows=f.stages.map(s=>[h(s.label),h(num(s.count)),h(percent(s.conversion,1)),h(s.drop==null?'—':num(s.drop)+' · '+percent(s.dropPct,1)),h(s.target==null?'—':percent(s.target,0)),'<span class="'+(s.gap>0?'pm-bad':s.gap<0?'pm-good':'')+'">'+(s.gap==null?'—':signed(s.gap,' п.п.',1))+'</span>']);
   return (store.funnel?.estimated?'<div class="pm-callout amber">Оценка по витрине точки (не когортная выгрузка KilBil). Для точных N0–N4 загрузите когортный отчёт.</div>':'')+
     kpis([['Общая конверсия в постоянных',percent(f.overall,1),f.period??'когорта'],['Узкое место',f.bottleneck?.label??'—','потери '+percent(f.bottleneck?.dropPct,0),'pm-bad'],['Потенциал выручки',money(f.potential?.revenue),'если дотянуть целевую конверсию'],['Потерянные из постоянных',percent(f.lostPermanent,1),'из N4']])+
@@ -241,6 +241,7 @@ function renderBonuses(){
     (b.levels?.length?panel('Уровни программы',table(['Уровень','Покупатели','Средний чек','Частота','Отток'],b.levels.map(x=>[h(x.name),h(num(x.buyers)),h(money(x.avgCheck)),h(num(x.frequency,1)),h(percent(x.churn,0))]))):'')+
     '<div class="pm-callout green">'+h(b.insight)+(b.potential.extraRegs?' Цель +'+h(num(b.potential.extraRegs))+' регистраций → +'+h(money(b.potential.extraRevenue))+' выручки и +'+h(money(b.potential.extraProfit))+' ВП за 90 дней.':'')+'</div>'+
     '<div class="pm-inline" style="margin-top:12px">'+button('Синхронизировать KilBil','sync-kilbil')+'</div>';
+}
 function renderBundles(){
   const source=network?.bundles??store.analytics?.bundles;
   if(!source?.pairs?.length)return panel('Товарные связки',blank('Нет данных 1С по совместным покупкам.'));
