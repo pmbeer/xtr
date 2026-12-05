@@ -3,7 +3,7 @@ import {createHash,createHmac,timingSafeEqual} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve,dirname,extname} from 'node:path';
-import {allStores,readStore,updateStore,importFeed,runSchedule,notices} from './storage.mjs';
+import {allStores,readStore,updateStore,importFeed,runSchedule,notices,saveStore} from './storage.mjs';
 import {answer,iso} from './public/core.js';
 import {readPushReports} from './push.mjs';
 import {analyzeStore} from './deepseek.mjs';
@@ -16,6 +16,8 @@ import {
 } from './public/analytics.js';
 import {toolCatalog,runTool} from './agent/tools.mjs';
 import {systemPrompt} from './agent/prompt.mjs';
+import {applyDerivedAnalytics,syncKilbilIntoStores,kilbilConfigured} from './kilbil-sync.mjs';
+import {searchPlatforms,vkSearchEnabled} from './vk-search.mjs';
 
 const root=dirname(fileURLToPath(import.meta.url));
 const port=Number(process.env.PORT??8080);
@@ -43,12 +45,30 @@ const webHeaders={'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-ori
 const reply=(res,code,data,headers={})=>{res.writeHead(code,{...webHeaders,...headers,'Content-Type':'application/json;charset=utf-8'});res.end(JSON.stringify(data));};
 
 function enrichStore(store){
-  const funnel=store.funnel?buildFunnel(store.funnel):null;
-  const ltv=store.ltv?buildLtv(store.ltv):null;
-  const bonuses=store.bonuses?buildBonusEconomics(store.bonuses):null;
-  const bundles=store.bundles?.length?buildBundles(store.bundles,{margin:store.margin}):null;
-  const warning=store.warning?evaluateEarlyWarning({...store.warning,storeId:store.id,storeName:store.name}):null;
-  return {...store,analytics:{funnel,ltv,bonuses,bundles,warning,bonusAnomalies:store.bonusAnomalies??[]}};
+  const prepared=applyDerivedAnalytics(store, store.kilbil ? {
+    connected:store.kilbil.connected,
+    syncedAt:store.kilbil.syncedAt,
+    programs:store.kilbil.programs??[],
+    tags:[],
+    tagGroups:store.kilbil.tagGroups??[],
+    programError:store.kilbil.programError,
+    tagsError:store.kilbil.tagsError,
+  } : (kilbilConfigured()?{connected:false,syncedAt:null,programs:[],tags:[],tagGroups:[]}:null));
+  const funnel=prepared.funnel?buildFunnel(prepared.funnel):null;
+  const ltv=prepared.ltv?buildLtv(prepared.ltv):null;
+  const bonuses=prepared.bonuses?buildBonusEconomics(prepared.bonuses):null;
+  const bundles=prepared.bundles?.length?buildBundles(prepared.bundles,{margin:prepared.margin}):null;
+  const warning=prepared.warning?evaluateEarlyWarning({...prepared.warning,storeId:prepared.id,storeName:prepared.name}):null;
+  return {...prepared,analytics:{funnel,ltv,bonuses,bundles,warning,bonusAnomalies:prepared.bonusAnomalies??[]}};
+}
+function mergePlatformRows(current=[], incoming=[]) {
+  const map=new Map();
+  for(const row of [...current,...incoming]){
+    if(!row?.name)continue;
+    const key=(row.platform||'')+'::'+row.name;
+    map.set(key,{...map.get(key),...row});
+  }
+  return [...map.values()];
 }
 const jsonDecode=x=>JSON.parse(Buffer.from(x,'base64url').toString('utf8'));
 function jwtProfile(req){
@@ -105,11 +125,13 @@ function guestStore(store){
   return {
     id:view.id,name:view.name,city:view.city,asOf:view.asOf,metrics:view.metrics,mcp:view.mcp,analytics:view.analytics,
     demo:Boolean(store.demo||demoEnabled),
-    margin:store.margin,conversion:store.conversion,revenuePerBuyer:store.revenuePerBuyer,
-    revenueMonth:store.revenueMonth,budgetRate:store.budgetRate,spent:store.spent,
-    daily:[],segments:store.segments??[],promos:store.promos??[],campaigns:store.campaigns??[],
-    codes:store.codes??[],ideas:store.ideas??[],groups:store.groups??[],bloggers:adultBloggers,
-    notifications:[],estimates:store.estimates??{},
+    margin:view.margin,conversion:view.conversion,revenuePerBuyer:view.revenuePerBuyer,
+    revenueMonth:view.revenueMonth,budgetRate:view.budgetRate,spent:view.spent,
+    funnel:view.funnel,ltv:view.ltv,bonuses:view.bonuses,warning:view.warning,bundles:view.bundles,
+    kilbil:view.kilbil,
+    daily:[],segments:view.segments??[],promos:view.promos??[],campaigns:view.campaigns??[],
+    codes:view.codes??[],ideas:view.ideas??[],groups:view.groups??[],bloggers:adultBloggers,
+    notifications:[],estimates:view.estimates??{},
   };
 }
 
@@ -173,13 +195,26 @@ async function serve(req,res){
       return reply(res,200,{result});
     }catch(e){return reply(res,400,{error:e.message});}
   }
-  const match=path.match(/^\/api\/stores\/([\w-]{1,64})(?:\/(chat|change))?$/);
+  if(path==='/api/integrations'&&req.method==='GET'){
+    return reply(res,200,{
+      kilbil:kilbilConfigured(),
+      vkSearch:vkSearchEnabled(),
+      pvbd:mcpEnabled,
+      deepseek:Boolean(process.env.DEEPSEEK_API_KEY),
+    });
+  }
+  const match=path.match(/^\/api\/stores\/([\w-]{1,64})(?:\/(chat|change|search-platforms|sync-kilbil))?$/);
   if(!match||!canRead(user,match[1]))return reply(res,404,{error:'Точка недоступна.'});
   const [,id,action]=match,store=readStore(id);
   if(!store||(store.mcpBinding&&!demoEnabled&&!mcpStores.some(m=>m.id===store.id)))return reply(res,404,{error:'Точка недоступна.'});
   if(!action&&req.method==='GET'){
     const pushReports=(await readPushReports(id)).map(row=>({...row,reaction:row.reaction??summarizePushReaction(row)}));
-    return reply(res,200,{store:user.role==='guest'?guestStore(store):storePayload(store),write:canWrite(user)||demoEnabled,pushReports});
+    return reply(res,200,{
+      store:user.role==='guest'?guestStore(store):storePayload(store),
+      write:canWrite(user)||demoEnabled,
+      pushReports,
+      integrations:{kilbil:kilbilConfigured(),vkSearch:vkSearchEnabled(),pvbd:mcpEnabled},
+    });
   }
   if(req.method!=='POST')return reply(res,405,{error:'Метод недоступен.'});
   if(req.headers['sec-fetch-site']==='cross-site')return reply(res,403,{error:'Откройте запрос из кабинета.'});
@@ -187,6 +222,42 @@ async function serve(req,res){
   let data;
   try {data=await parse(req);}catch{return reply(res,400,{error:'Проверьте формат запроса.'});}
   if(!data||typeof data!=='object'||Array.isArray(data))return reply(res,400,{error:'Проверьте формат запроса.'});
+  if(action==='sync-kilbil'){
+    if(!kilbilConfigured())return reply(res,400,{error:'Задайте KILBIL_API_KEY в marketing.env и перезапустите сервис.'});
+    try{
+      const result=await syncKilbilIntoStores({storeIds:[id]});
+      const fresh=readStore(id);
+      return reply(res,200,{
+        note:'KilBil синхронизирован: программы и оценка методик по витрине.',
+        result,
+        store:user.role==='guest'?guestStore(fresh):storePayload(fresh),
+      });
+    }catch(e){return reply(res,400,{error:e.message});}
+  }
+  if(action==='search-platforms'){
+    if(!vkSearchEnabled()){
+      return reply(res,400,{error:'Для автопоиска задайте VK_ACCESS_TOKEN в marketing.env и перезапустите сервис. Токен: VK → приложение → access_token с доступом к groups.'});
+    }
+    const groupBudget=Number(data.groupBudget??data.group??3000);
+    const bloggerBudget=Number(data.bloggerBudget??data.blogger??10000);
+    const platform=typeof data.platform==='string'?data.platform:'Все площадки';
+    if(!Number.isFinite(groupBudget)||groupBudget<0||!Number.isFinite(bloggerBudget)||bloggerBudget<0){
+      return reply(res,400,{error:'Проверьте бюджеты подбора.'});
+    }
+    try{
+      const found=await searchPlatforms({city:store.city,groupBudget,bloggerBudget,platform});
+      const merged=saveStore({
+        ...store,
+        groups:mergePlatformRows(store.groups,found.groups),
+        bloggers:mergePlatformRows(store.bloggers,found.bloggers),
+      });
+      return reply(res,200,{
+        note:`Найдено групп: ${found.groups.length}, блогеров: ${found.bloggers.length} · ${found.city}`,
+        found,
+        store:user.role==='guest'?guestStore(merged):storePayload(merged),
+      });
+    }catch(e){return reply(res,400,{error:e.message});}
+  }
   if(action==='chat'){
     const question=typeof data.question==='string'?data.question.trim():'';
     if(!question||question.length>1200)return reply(res,400,{error:'Введите вопрос до 1200 символов.'});
@@ -208,10 +279,14 @@ const server=http.createServer((req,res)=>serve(req,res).catch(()=>{
   if(!res.headersSent)reply(res,500,{error:'Внутренняя ошибка модуля.'});
   else res.end();
 }));
-server.requestTimeout=18000;
+server.requestTimeout=60000;
 server.listen(port,host,()=>console.log('ПивМастер · http://'+host+':'+server.address().port+prefix+'/'));
 
-let lastRun='', running=false, nextMcpAttempt=0;
+let lastRun='', running=false, nextMcpAttempt=0, lastKilbilSync=0;
+if(kilbilConfigured()){
+  syncKilbilIntoStores().then(r=>console.log('KilBil sync · programs '+r.catalog.programs+' · stores '+r.stores.length))
+    .catch(e=>console.error('KilBil sync · '+e.message));
+}
 const tz=process.env.MARKETING_TZ??'Asia/Yekaterinburg';
 const localTime=new Intl.DateTimeFormat('sv-SE',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'});
 async function schedule() {
@@ -238,6 +313,13 @@ async function schedule() {
         nextMcpAttempt=Date.now()+60*60*1000;
         syncStatus=e.message; console.error('PVBD MCP · '+e.message);
       }
+    }
+    if(kilbilConfigured()&&Date.now()-lastKilbilSync>6*60*60*1000){
+      try{
+        const result=await syncKilbilIntoStores();
+        lastKilbilSync=Date.now();
+        console.log('KilBil sync · programs '+result.catalog.programs);
+      }catch(e){console.error('KilBil sync · '+e.message);}
     }
     if(lastRun===today||hour<3)return;
     if(feedUrl){

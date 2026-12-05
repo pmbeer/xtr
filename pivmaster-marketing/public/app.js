@@ -208,15 +208,18 @@ function renderPushReports(){
 }
 function renderFunnel(){
   const f=store.analytics?.funnel;
-  if(!f)return panel('Воронка новых покупателей',blank('Загрузите когортные агрегаты KilBil в витрину точки.'));
+  if(!f)return panel('Воронка новых покупателей',blank('Нет данных воронки. Нажмите «Синхронизировать KilBil» или дождитесь PVBD MCP / когортной выгрузки.'))+
+    (write||true? '<div class="pm-inline" style="margin-top:12px">'+button('Синхронизировать KilBil','sync-kilbil')+'</div>':'');
   const rows=f.stages.map(s=>[h(s.label),h(num(s.count)),h(percent(s.conversion,1)),h(s.drop==null?'—':num(s.drop)+' · '+percent(s.dropPct,1)),h(s.target==null?'—':percent(s.target,0)),'<span class="'+(s.gap>0?'pm-bad':s.gap<0?'pm-good':'')+'">'+(s.gap==null?'—':signed(s.gap,' п.п.',1))+'</span>']);
-  return kpis([['Общая конверсия в постоянных',percent(f.overall,1),f.period??'когорта'],['Узкое место',f.bottleneck?.label??'—','потери '+percent(f.bottleneck?.dropPct,0),'pm-bad'],['Потенциал выручки',money(f.potential?.revenue),'если дотянуть целевую конверсию'],['Потерянные из постоянных',percent(f.lostPermanent,1),'из N4']])+
+  return (store.funnel?.estimated?'<div class="pm-callout amber">Оценка по витрине точки (не когортная выгрузка KilBil). Для точных N0–N4 загрузите когортный отчёт.</div>':'')+
+    kpis([['Общая конверсия в постоянных',percent(f.overall,1),f.period??'когорта'],['Узкое место',f.bottleneck?.label??'—','потери '+percent(f.bottleneck?.dropPct,0),'pm-bad'],['Потенциал выручки',money(f.potential?.revenue),'если дотянуть целевую конверсию'],['Потерянные из постоянных',percent(f.lostPermanent,1),'из N4']])+
     panel('Этапы воронки',table(['Этап','Покупатели','Конверсия','Потери','Цель','Разрыв'],rows),f.insight)+
     '<div class="pm-callout">'+h(f.insight)+(f.potential?.extraBuyers?' Потенциал: +'+h(num(f.potential.extraBuyers))+' покупателей и ≈ '+h(money(f.potential.revenue))+'.':'')+'</div>';
 }
 function renderLtv(){
   const l=store.analytics?.ltv;
-  if(!l)return panel('LTV',blank('Нет агрегатов LTV по точке.'));
+  if(!l)return panel('LTV',blank('Нет агрегатов LTV. Синхронизируйте KilBil или загрузите витрину с LTV.'))+
+    '<div class="pm-inline" style="margin-top:12px">'+button('Синхронизировать KilBil','sync-kilbil')+'</div>';
   const rows=Object.values(l.windows).map(w=>[h(w.days+' дн.'),h(num(w.buyers)),h(money(w.avgRevenue)),h(money(w.avgProfit)),w.mature===false?tag('незрелая когорта','amber'):tag('полная','green')]);
   return kpis([['LTV 90 дн. · выручка',money(l.windows[90]?.avgRevenue),'на покупателя когорты'],['LTV 90 дн. · ВП',money(l.windows[90]?.avgProfit),'маржа '+percent(l.margin*100,0)],['CAC',money(l.cac),'стоимость привлечения'],['LTV/CAC',num(l.ltvCac,2),l.band??'',tone(l.ltvCac>=3?1:l.ltvCac<1?-1:0)]])+
     panel('Окна LTV',table(['Окно','Покупатели','Средний LTV','LTV по ВП','Зрелость'],rows),l.insight)+
@@ -225,13 +228,19 @@ function renderLtv(){
 }
 function renderBonuses(){
   const b=store.analytics?.bonuses;
-  if(!b)return panel('Бонусная программа',blank('Нет экономики бонусной программы по точке.'));
-  return kpis([['Новых регистраций',num(b.registrations),b.period??''],['Доля чеков с картой',percent(b.cardShare,1),'KilBil + 1С'],['Выручка на регистрацию 90 дн.',money(b.valuePerReg),'факт когорты'],['ВП на регистрацию',money(b.profitPerReg),'маржа точки']])+
+  const programs=b?.programs?.length?b.programs:(store.kilbil?.programs??[]);
+  if(!b&&!programs.length)return panel('Бонусная программа',blank('Нет экономики бонусов. Проверьте KILBIL_API_KEY и нажмите синхронизацию.'))+
+    '<div class="pm-inline" style="margin-top:12px">'+button('Синхронизировать KilBil','sync-kilbil')+'</div>';
+  const programPanel=programs.length?panel('Программы KilBil (API)',table(['Название','Тип','Бонус %','Скидка %','По умолчанию'],programs.map(p=>[h(p.name),h(p.type),h(num(p.bonusPercent??Number(p.bonus_percent),1)),h(num(p.discountPercent??Number(p.discount_percent),1)),h((p.isDefault||p.is_default==='t')?'да':'нет')])),store.kilbil?.connected?'подключено · '+h(store.kilbil?.syncedAt?.slice(0,16)??''):'ключ задан'):'';
+  if(!b)return programPanel+'<div class="pm-inline" style="margin-top:12px">'+button('Синхронизировать KilBil','sync-kilbil')+'</div>';
+  return (b.estimated?'<div class="pm-callout amber">Часть цифр оценена по витрине. Когортная экономика появится после полной выгрузки.</div>':'')+
+    kpis([['Новых регистраций',num(b.registrations),b.period??''],['Доля чеков с картой',percent(b.cardShare,1),'KilBil + 1С'],['Выручка на регистрацию 90 дн.',money(b.valuePerReg),'факт когорты'],['ВП на регистрацию',money(b.profitPerReg),'маржа точки']])+
     '<div class="pm-grid pm-columns">'+panel('Ценность карты',detail([['Средний чек с картой',money(b.avgCheckCard)],['Средний чек без карты',money(b.avgCheckNoCard)],['Разница чека',percent(b.checkGap,1)],['Частота',num(b.frequency,1)+' / мес'],['Возврат новых 30 дн.',percent(b.return30,0)]]))
     +panel('Бонусный баланс',detail([['Начислено',money(b.bonus.accrued)],['Списано',money(b.bonus.redeemed)],['Сгорело',money(b.bonus.burned)],['Баланс на руках',money(b.bonus.balance)],['Доля списания',percent(b.bonus.redeemShare,1)],['С положительным балансом',num(b.bonus.positiveBalance)]]))+'</div>'+
+    programPanel+
     (b.levels?.length?panel('Уровни программы',table(['Уровень','Покупатели','Средний чек','Частота','Отток'],b.levels.map(x=>[h(x.name),h(num(x.buyers)),h(money(x.avgCheck)),h(num(x.frequency,1)),h(percent(x.churn,0))]))):'')+
-    '<div class="pm-callout green">'+h(b.insight)+(b.potential.extraRegs?' Цель +'+h(num(b.potential.extraRegs))+' регистраций → +'+h(money(b.potential.extraRevenue))+' выручки и +'+h(money(b.potential.extraProfit))+' ВП за 90 дней.':'')+'</div>';
-}
+    '<div class="pm-callout green">'+h(b.insight)+(b.potential.extraRegs?' Цель +'+h(num(b.potential.extraRegs))+' регистраций → +'+h(money(b.potential.extraRevenue))+' выручки и +'+h(money(b.potential.extraProfit))+' ВП за 90 дней.':'')+'</div>'+
+    '<div class="pm-inline" style="margin-top:12px">'+button('Синхронизировать KilBil','sync-kilbil')+'</div>';
 function renderBundles(){
   const source=network?.bundles??store.analytics?.bundles;
   if(!source?.pairs?.length)return panel('Товарные связки',blank('Нет данных 1С по совместным покупкам.'));
@@ -483,8 +492,8 @@ const actions={
     field('Бюджет на пост ВК, ₽','groupBudget',budgetGroup,'number')+
     field('Бюджет на блогера, ₽','bloggerBudget',budgetBlogger,'number')+
     field('Площадка блогера','platform',platform,['Все площадки',...platforms],{wide:true})+
-    '<div class="pm-callout pm-field-wide">Подбор идёт по реестру площадок этой точки (город «'+h(store.city)+'»). Живой VK API в MVP не вызывается — нужны загруженные группы и блогеры.</div>',
-    {label:'Подобрать',save:input=>{
+    '<div class="pm-callout pm-field-wide">Автопоиск по городу «'+h(store.city)+'» через VK API (группы и паблики). Нужен VK_ACCESS_TOKEN на сервере. Instagram исключён.</div>',
+    {label:'Подобрать',save:async input=>{
       const nextGroup=Number(String(input.groupBudget??'').replace(',','.'));
       const nextBlogger=Number(String(input.bloggerBudget??'').replace(',','.'));
       if(!Number.isFinite(nextGroup)||nextGroup<0)throw new Error('Проверьте бюджет на пост ВК.');
@@ -492,16 +501,37 @@ const actions={
       budgetGroup=nextGroup;
       budgetBlogger=nextBlogger;
       platform=input.platform||'Все площадки';
-      const groupsFound=findPlatforms(store,'groups',budgetGroup).length;
-      const bloggersFound=findPlatforms(store,'bloggers',budgetBlogger,platform).filter(row=>!row.rejected).length;
-      dialog.close();
-      render();
-      if(!groupsFound&&!bloggersFound){
-        notify('Под эти параметры в реестре «'+store.city+'» никого нет. Загрузите группы/блогеров для города или увеличьте бюджет.');
-      }else{
-        notify('Подобрано: групп ВК — '+groupsFound+', блогеров — '+bloggersFound+'.');
+      notify('Ищем площадки в «'+store.city+'»…');
+      try{
+        const result=await api('stores/'+encodeURIComponent(store.id)+'/search-platforms',{
+          groupBudget:budgetGroup,bloggerBudget:budgetBlogger,platform,
+        });
+        store=result.store;
+        dialog.close();
+        render();
+        notify(result.note||'Подбор завершён.');
+      }catch(e){
+        // fallback: локальный реестр, если VK ещё не настроен
+        const groupsFound=findPlatforms(store,'groups',budgetGroup).length;
+        const bloggersFound=findPlatforms(store,'bloggers',budgetBlogger,platform).filter(row=>!row.rejected).length;
+        if(groupsFound||bloggersFound){
+          dialog.close();
+          render();
+          notify(e.message+' Показан локальный реестр: групп '+groupsFound+', блогеров '+bloggersFound+'.');
+          return;
+        }
+        throw e;
       }
     }}),
+  'sync-kilbil':async ()=>{
+    try{
+      notify('Синхронизация KilBil…');
+      const result=await api('stores/'+encodeURIComponent(store.id)+'/sync-kilbil',{});
+      store=result.store;
+      render();
+      notify(result.note||'KilBil обновлён.');
+    }catch(e){notify(e.message);}
+  },
   push:pushForm,'download-push':()=>{
     const url=URL.createObjectURL(new Blob([$('textarea[name=copy]',dialog).value],{type:'text/plain;charset=utf-8'}));
     const a=document.createElement('a');a.href=url;a.download='push-request.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);

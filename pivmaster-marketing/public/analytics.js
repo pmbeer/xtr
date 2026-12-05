@@ -182,6 +182,8 @@ export function buildBonusEconomics(input = {}) {
       positiveBalance: Number(input.positiveBalance) || null,
     },
     levels: input.levels ?? [],
+    programs: input.programs ?? [],
+    estimated: Boolean(input.estimated),
     potential: {
       extraRegs,
       extraRevenue,

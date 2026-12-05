@@ -20,6 +20,11 @@ const listNotices=db.prepare('SELECT due,text FROM notices WHERE store_id=? ORDE
 export const readStore=id=>JSON.parse(get.get(id)?.payload??'null');
 export const allStores=()=>all.all().map(x=>JSON.parse(x.payload));
 const writeStore=store=>upsert.run(store.id,JSON.stringify(store));
+export const saveStore=store=>{
+  if(!store?.id)throw new Error('Нужен id точки.');
+  writeStore(store);
+  return readStore(store.id);
+};
 export const notices=id=>listNotices.all(id);
 
 function transaction(fn) {
