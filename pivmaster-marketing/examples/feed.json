@@ -1,0 +1,27 @@
+{
+  "stores": [{
+    "id": "ufa-001",
+    "name": "Уфа · точка 001",
+    "city": "Уфа",
+    "asOf": "2026-11-09",
+    "revenueMonth": 2000000,
+    "budgetRate": 0.015,
+    "spent": 18400,
+    "margin": 0.38,
+    "conversion": 0.0025,
+    "revenuePerBuyer": 720,
+    "metrics": [
+      {"id":"check","goal":"В","label":"Средний чек","unit":"₽","value":640,"peer":705,"previous":643,"year":610},
+      {"id":"new","goal":"А","label":"Новых карт в месяц","unit":"","value":96,"peer":90,"previous":92,"year":84},
+      {"id":"frequency","goal":"Б","label":"Покупок на клиента","unit":"","value":2.4,"peer":3,"previous":2.5,"year":2.6}
+    ],
+    "daily": [{"day":"2026-11-09","revenue":64000,"profit":24320,"checks":100,"items":210,"draftChecks":70,"snackChecks":22,"cardChecks":63,"liters":155,"excluded":false}],
+    "segments": [{"name":"Постоянные","count":752,"share":58}],
+    "estimates": {"В1":{"cost":3200,"revenue":17000,"audience":"Посетители точки","steps":["Проверить остатки","Подготовить выкладку","Согласовать цену"]}},
+    "groups": [{"name":"Типичный район","city":"Уфа","platform":"ВКонтакте","subs":12400,"views":2700,"local":90,"adult":97,"price":800,"engagement":5.5,"fraud":false,"days":2}],
+    "bloggers": [{"name":"Блогер А","city":"Уфа","platform":"Telegram","subs":9200,"views":4300,"local":71,"adult":99,"price":3500,"engagement":6.1,"fraud":false}],
+    "ideas": [{"name":"Мангал на выходные","format":"Закуски и уголь","seconds":50,"steps":["Показать список","Собрать набор","Назвать промокод"],"videos":0}],
+    "attribution": [],
+    "measurements": []
+  }]
+}
