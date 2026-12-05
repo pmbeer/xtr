@@ -1,0 +1,3684 @@
+{
+  "asOf": "2026-12-05T12:00:00+05:00",
+  "campaigns": [
+    {
+      "storeId": "buzdyak",
+      "sentAt": "2026-12-01T10:00:00+05:00",
+      "topic": "Рыбный четверг",
+      "message": "Скидка 20% на вяленую рыбу в четверг",
+      "channel": "Wallet",
+      "segment": "Покупатели розлива без рыбы 30 дней",
+      "sent": 102,
+      "delivered": 99,
+      "errors": 3,
+      "cost": 0,
+      "offerTracked": true,
+      "offerEndsAt": "2026-12-04T23:59:00+05:00",
+      "recipients": [
+        {
+          "id": "buzdyak-Рыбн-1",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-28T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-2",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-24T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-3",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-11T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-4",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-28T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-5",
+          "status": "sent",
+          "lastPurchaseAt": "2026-11-09T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-6",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-21T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Рыб-6-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-04T01:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-7",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-28T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-8",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-22T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Рыб-8-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-03T11:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-9",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-17T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-10",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-27T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-11",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-16T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-12",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-08T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-13",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-10T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-14",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-26T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Рыб-14-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-02T21:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-15",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-14T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-16",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-17T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-17",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-06T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-18",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-09T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-19",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-21T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-20",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-08T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-21",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-27T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Рыб-21-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-02T21:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-22",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-16T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-23",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-18T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Рыб-23-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-02T19:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-24",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-08T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-25",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-21T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-26",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-10T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-27",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-17T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-28",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-12T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-29",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-25T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-30",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-16T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Рыб-30-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-03T16:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-31",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-20T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-32",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-28T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-33",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-08T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Рыб-33-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-03T11:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-34",
+          "status": "sent",
+          "lastPurchaseAt": "2026-11-14T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-35",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-20T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-36",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-12T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-37",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-19T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-38",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-22T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-39",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-11T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-40",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-28T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-41",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-25T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-42",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-19T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-43",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-10T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-44",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-11T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Рыб-44-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-02T08:00:00+05:00",
+              "offerMatched": true
+            },
+            {
+              "id": "Рыб-44-2",
+              "storeId": "buzdyak",
+              "at": "2026-12-03T08:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-45",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-23T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-46",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-15T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-47",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-06T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-48",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-07T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-49",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-24T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-50",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-23T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-51",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-13T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-52",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-23T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Рыб-52-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-01T20:00:00+05:00",
+              "offerMatched": false
+            },
+            {
+              "id": "Рыб-52-2",
+              "storeId": "buzdyak",
+              "at": "2026-12-03T20:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-53",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-15T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-54",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-11T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-55",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-27T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-56",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-01T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-57",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-28T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Рыб-57-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-05T13:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-58",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-16T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-59",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-06T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-60",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-19T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Рыб-60-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-03T22:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-61",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-02T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-62",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-02T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-63",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-27T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Рыб-63-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-02T03:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-64",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-17T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-65",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-02T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-66",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-11T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Рыб-66-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-04T02:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-67",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-11T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-68",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-12T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-69",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-14T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-70",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-23T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-71",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-24T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-72",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-03T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-73",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-23T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Рыб-73-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-04T20:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-74",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-02T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-75",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-12T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-76",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-21T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Рыб-76-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-04T10:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-77",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-15T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-78",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-02T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-79",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-28T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-80",
+          "status": "sent",
+          "lastPurchaseAt": "2026-10-23T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-81",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-21T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-82",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-05T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Рыб-82-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-02T00:00:00+05:00",
+              "offerMatched": true
+            },
+            {
+              "id": "Рыб-82-2",
+              "storeId": "buzdyak",
+              "at": "2026-12-03T00:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-83",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-18T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Рыб-83-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-05T03:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-84",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-22T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-85",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-19T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-86",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-10T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-87",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-19T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-88",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-14T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-89",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-26T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-90",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-24T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-91",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-92",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": [
+            {
+              "id": "Рыб-92-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-02T08:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-93",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-94",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-95",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": [
+            {
+              "id": "Рыб-95-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-02T01:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-96",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-97",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": [
+            {
+              "id": "Рыб-97-1",
+              "storeId": "buzdyak",
+              "at": "2026-12-03T15:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Рыбн-98",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-99",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-100",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-101",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Рыбн-102",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        }
+      ]
+    },
+    {
+      "storeId": "buzdyak",
+      "sentAt": "2026-11-20T11:00:00+05:00",
+      "topic": "1+1 на снеки",
+      "message": "1+1 на сухарики к пиву до воскресенья",
+      "channel": "Push",
+      "segment": "Постоянные · вечер пт-сб",
+      "sent": 93,
+      "delivered": 91,
+      "errors": 2,
+      "cost": 1200,
+      "offerTracked": true,
+      "offerEndsAt": "2026-11-23T23:59:00+05:00",
+      "recipients": [
+        {
+          "id": "buzdyak-1+1 -1",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-04T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -2",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-10T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -3",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-12T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -4",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-04T11:00:00+05:00",
+          "checks": [
+            {
+              "id": "1+1-4-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-24T06:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-1+1 -5",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-09T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -6",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-05T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -7",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-10T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -8",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-06T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -9",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-10T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -10",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-05T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -11",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-09T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -12",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-27T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -13",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-17T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -14",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-12T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -15",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-16T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -16",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-07T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -17",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-14T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -18",
+          "status": "sent",
+          "lastPurchaseAt": "2026-11-09T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -19",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-01T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -20",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-27T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -21",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-27T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -22",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-27T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -23",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-08T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -24",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-07T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -25",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-05T11:00:00+05:00",
+          "checks": [
+            {
+              "id": "1+1-25-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-24T07:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-1+1 -26",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-17T11:00:00+05:00",
+          "checks": [
+            {
+              "id": "1+1-26-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-22T07:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-1+1 -27",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-30T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -28",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-01T11:00:00+05:00",
+          "checks": [
+            {
+              "id": "1+1-28-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-23T05:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-1+1 -29",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-12T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -30",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-15T11:00:00+05:00",
+          "checks": [
+            {
+              "id": "1+1-30-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-21T23:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-1+1 -31",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-10T11:00:00+05:00",
+          "checks": [
+            {
+              "id": "1+1-31-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-23T05:00:00+05:00",
+              "offerMatched": true
+            },
+            {
+              "id": "1+1-31-2",
+              "storeId": "buzdyak",
+              "at": "2026-11-26T05:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-1+1 -32",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-11T11:00:00+05:00",
+          "checks": [
+            {
+              "id": "1+1-32-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-24T12:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-1+1 -33",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-10T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -34",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-14T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -35",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-03T11:00:00+05:00",
+          "checks": [
+            {
+              "id": "1+1-35-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-20T23:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-1+1 -36",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-14T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -37",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-27T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -38",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-07T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -39",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-29T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -40",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-04T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -41",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-12T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -42",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-09T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -43",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-09T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -44",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-28T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -45",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-26T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -46",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-13T11:00:00+05:00",
+          "checks": [
+            {
+              "id": "1+1-46-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-21T12:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-1+1 -47",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-26T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -48",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-07T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -49",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-11T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -50",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-30T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -51",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-02T11:00:00+05:00",
+          "checks": [
+            {
+              "id": "1+1-51-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-20T17:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-1+1 -52",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-04T11:00:00+05:00",
+          "checks": [
+            {
+              "id": "1+1-52-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-23T13:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-1+1 -53",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-29T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -54",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-09T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -55",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-05T11:00:00+05:00",
+          "checks": [
+            {
+              "id": "1+1-55-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-24T13:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-1+1 -56",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-08T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -57",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-21T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -58",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-11T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -59",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-17T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -60",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-26T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -61",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-29T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -62",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-24T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -63",
+          "status": "sent",
+          "lastPurchaseAt": "2026-09-16T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -64",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-24T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -65",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-15T11:00:00+05:00",
+          "checks": [
+            {
+              "id": "1+1-65-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-22T00:00:00+05:00",
+              "offerMatched": false
+            },
+            {
+              "id": "1+1-65-2",
+              "storeId": "buzdyak",
+              "at": "2026-11-23T00:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-1+1 -66",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-01T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -67",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-10T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -68",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-30T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -69",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-08T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -70",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-28T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -71",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-10T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -72",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-10T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -73",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-21T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -74",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-09T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -75",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-10T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -76",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-03T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -77",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-10T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -78",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-19T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -79",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-20T11:00:00+05:00",
+          "checks": [
+            {
+              "id": "1+1-79-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-23T07:00:00+05:00",
+              "offerMatched": true
+            },
+            {
+              "id": "1+1-79-2",
+              "storeId": "buzdyak",
+              "at": "2026-11-24T07:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-1+1 -80",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-24T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -81",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-05T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -82",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-29T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -83",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-28T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -84",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-31T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -85",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-01T11:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -86",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -87",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -88",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -89",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": [
+            {
+              "id": "1+1-89-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-22T10:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-1+1 -90",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -91",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -92",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-1+1 -93",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": [
+            {
+              "id": "1+1-93-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-21T17:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "storeId": "buzdyak",
+      "sentAt": "2026-11-07T09:30:00+05:00",
+      "topic": "Ликвидация сыра",
+      "message": "Уценка на сырные снеки — пока есть остаток",
+      "channel": "Wallet",
+      "segment": "Все с согласием",
+      "sent": 125,
+      "delivered": 117,
+      "errors": 8,
+      "cost": 0,
+      "offerTracked": true,
+      "offerEndsAt": "2026-11-14T23:59:00+05:00",
+      "recipients": [
+        {
+          "id": "buzdyak-Ликв-1",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-20T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-2",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-20T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-3",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-04T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-4",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-13T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-5",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-24T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-6",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-22T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-7",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-24T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-8",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-27T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-9",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-25T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-10",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-13T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-11",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-20T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-12",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-19T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-13",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-29T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-14",
+          "status": "sent",
+          "lastPurchaseAt": "2026-10-26T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-15",
+          "status": "sent",
+          "lastPurchaseAt": "2026-10-27T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-16",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-15T09:30:00+05:00",
+          "checks": [
+            {
+              "id": "Лик-16-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-10T05:30:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Ликв-17",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-25T09:30:00+05:00",
+          "checks": [
+            {
+              "id": "Лик-17-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-08T14:30:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Ликв-18",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-20T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-19",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-14T09:30:00+05:00",
+          "checks": [
+            {
+              "id": "Лик-19-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-07T21:30:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Ликв-20",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-26T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-21",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-18T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-22",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-16T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-23",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-21T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-24",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-17T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-25",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-16T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-26",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-01T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-27",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-29T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-28",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-30T09:30:00+05:00",
+          "checks": [
+            {
+              "id": "Лик-28-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-07T15:30:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Ликв-29",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-20T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-30",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-13T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-31",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-02T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-32",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-15T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-33",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-29T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-34",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-15T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-35",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-31T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-36",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-26T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-37",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-26T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-38",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-26T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-39",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-19T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-40",
+          "status": "sent",
+          "lastPurchaseAt": "2026-10-16T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-41",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-25T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-42",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-17T09:30:00+05:00",
+          "checks": [
+            {
+              "id": "Лик-42-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-10T18:30:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Ликв-43",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-14T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-44",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-30T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-45",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-27T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-46",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-15T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-47",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-20T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-48",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-14T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-49",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-22T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-50",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-23T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-51",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-21T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-52",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-01T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-53",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-19T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-54",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-03T09:30:00+05:00",
+          "checks": [
+            {
+              "id": "Лик-54-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-08T15:30:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Ликв-55",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-20T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-56",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-29T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-57",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-26T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-58",
+          "status": "sent",
+          "lastPurchaseAt": "2026-11-01T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-59",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-28T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-60",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-11-04T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-61",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-21T09:30:00+05:00",
+          "checks": [
+            {
+              "id": "Лик-61-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-08T06:30:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Ликв-62",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-13T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-63",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-22T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-64",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-28T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-65",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-29T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-66",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-31T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-67",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-22T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-68",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-27T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-69",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-26T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-70",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-14T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-71",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-30T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-72",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-16T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-73",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-13T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-74",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-18T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-75",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-15T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-76",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-03T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-77",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-09T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-78",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-23T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-79",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-01T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-80",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-12T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-81",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-05T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-82",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-03T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-83",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-23T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-84",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-25T09:30:00+05:00",
+          "checks": [
+            {
+              "id": "Лик-84-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-11T07:30:00+05:00",
+              "offerMatched": false
+            },
+            {
+              "id": "Лик-84-2",
+              "storeId": "buzdyak",
+              "at": "2026-11-13T07:30:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Ликв-85",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-10T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-86",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-13T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-87",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-02T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-88",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-15T09:30:00+05:00",
+          "checks": [
+            {
+              "id": "Лик-88-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-08T20:30:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Ликв-89",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-27T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-90",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-27T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-91",
+          "status": "sent",
+          "lastPurchaseAt": "2026-10-02T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-92",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-15T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-93",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-18T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-94",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-14T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-95",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-25T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-96",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-18T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-97",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-19T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-98",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-17T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-99",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-04T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-100",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-23T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-101",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-27T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-102",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-20T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-103",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-21T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-104",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-27T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-105",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-28T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-106",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-02T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-107",
+          "status": "sent",
+          "lastPurchaseAt": "2026-09-16T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-108",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-15T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-109",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-15T09:30:00+05:00",
+          "checks": [
+            {
+              "id": "Лик-109-1",
+              "storeId": "buzdyak",
+              "at": "2026-11-08T20:30:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-Ликв-110",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-24T09:30:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-111",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-112",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-113",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-114",
+          "status": "sent",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-115",
+          "status": "sent",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-116",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-117",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-118",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-119",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-120",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-121",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-122",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-123",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-124",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-Ликв-125",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        }
+      ]
+    },
+    {
+      "storeId": "buzdyak",
+      "sentAt": "2026-10-24T12:00:00+05:00",
+      "topic": "300 бонусов за визит",
+      "message": "Давно не было вас в магазине — 300 бонусов на покупку",
+      "channel": "Push",
+      "segment": "Уснувшие 31–60 дней",
+      "sent": 105,
+      "delivered": 99,
+      "errors": 6,
+      "cost": 3900,
+      "offerTracked": true,
+      "offerEndsAt": "2026-11-07T23:59:00+05:00",
+      "recipients": [
+        {
+          "id": "buzdyak-300 -1",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-14T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -2",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-09T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -3",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-10T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -4",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-13T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -5",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-30T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -6",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-09T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -7",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-18T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -8",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-02T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -9",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-02T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -10",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-12T12:00:00+05:00",
+          "checks": [
+            {
+              "id": "300-10-1",
+              "storeId": "buzdyak",
+              "at": "2026-10-28T05:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-300 -11",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-06T12:00:00+05:00",
+          "checks": [
+            {
+              "id": "300-11-1",
+              "storeId": "buzdyak",
+              "at": "2026-10-25T08:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-300 -12",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-17T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -13",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-29T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -14",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-17T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -15",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-06T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -16",
+          "status": "sent",
+          "lastPurchaseAt": "2026-10-13T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -17",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-07T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -18",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-10T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -19",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-04T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -20",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-20T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -21",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-21T12:00:00+05:00",
+          "checks": [
+            {
+              "id": "300-21-1",
+              "storeId": "buzdyak",
+              "at": "2026-10-25T05:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-300 -22",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-12T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -23",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-07-31T12:00:00+05:00",
+          "checks": [
+            {
+              "id": "300-23-1",
+              "storeId": "buzdyak",
+              "at": "2026-10-27T18:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-300 -24",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-15T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -25",
+          "status": "sent",
+          "lastPurchaseAt": "2026-09-10T12:00:00+05:00",
+          "checks": [
+            {
+              "id": "300-25-1",
+              "storeId": "buzdyak",
+              "at": "2026-10-27T22:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-300 -26",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-10T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -27",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-07-30T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -28",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-18T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -29",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-07-31T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -30",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-08T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -31",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-15T12:00:00+05:00",
+          "checks": [
+            {
+              "id": "300-31-1",
+              "storeId": "buzdyak",
+              "at": "2026-10-27T06:00:00+05:00",
+              "offerMatched": true
+            },
+            {
+              "id": "300-31-2",
+              "storeId": "buzdyak",
+              "at": "2026-10-29T06:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-300 -32",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-13T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -33",
+          "status": "sent",
+          "lastPurchaseAt": "2026-08-11T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -34",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-07-26T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -35",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-09T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -36",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-07T12:00:00+05:00",
+          "checks": [
+            {
+              "id": "300-36-1",
+              "storeId": "buzdyak",
+              "at": "2026-10-25T07:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-300 -37",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-15T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -38",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-10T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -39",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-10T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -40",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-26T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -41",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-21T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -42",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-07-31T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -43",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-09T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -44",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-07-26T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -45",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-05T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -46",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-25T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -47",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-27T12:00:00+05:00",
+          "checks": [
+            {
+              "id": "300-47-1",
+              "storeId": "buzdyak",
+              "at": "2026-10-25T13:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-300 -48",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-14T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -49",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-07-30T12:00:00+05:00",
+          "checks": [
+            {
+              "id": "300-49-1",
+              "storeId": "buzdyak",
+              "at": "2026-10-25T10:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-300 -50",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-15T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -51",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-24T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -52",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-02T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -53",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-16T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -54",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-28T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -55",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-10T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -56",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-13T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -57",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-12T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -58",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-07-30T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -59",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-01T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -60",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-09T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -61",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-08T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -62",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-08T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -63",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-29T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -64",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-15T12:00:00+05:00",
+          "checks": [
+            {
+              "id": "300-64-1",
+              "storeId": "buzdyak",
+              "at": "2026-10-25T12:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-300 -65",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-14T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -66",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-27T12:00:00+05:00",
+          "checks": [
+            {
+              "id": "300-66-1",
+              "storeId": "buzdyak",
+              "at": "2026-10-26T09:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-300 -67",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-14T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -68",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-10T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -69",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-07T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -70",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-23T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -71",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-02T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -72",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-28T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -73",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-07T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -74",
+          "status": "sent",
+          "lastPurchaseAt": "2026-08-31T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -75",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-12T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -76",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-02T12:00:00+05:00",
+          "checks": [
+            {
+              "id": "300-76-1",
+              "storeId": "buzdyak",
+              "at": "2026-10-26T02:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-300 -77",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-11T12:00:00+05:00",
+          "checks": [
+            {
+              "id": "300-77-1",
+              "storeId": "buzdyak",
+              "at": "2026-10-26T18:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-300 -78",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-15T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -79",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-15T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -80",
+          "status": "sent",
+          "lastPurchaseAt": "2026-08-23T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -81",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-07-26T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -82",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-25T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -83",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-12T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -84",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-09T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -85",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-07-28T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -86",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-23T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -87",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-13T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -88",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-05T12:00:00+05:00",
+          "checks": [
+            {
+              "id": "300-88-1",
+              "storeId": "buzdyak",
+              "at": "2026-10-26T12:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-300 -89",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-07T12:00:00+05:00",
+          "checks": [
+            {
+              "id": "300-89-1",
+              "storeId": "buzdyak",
+              "at": "2026-10-26T14:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-300 -90",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-09T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -91",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-10T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -92",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-15T12:00:00+05:00",
+          "checks": [
+            {
+              "id": "300-92-1",
+              "storeId": "buzdyak",
+              "at": "2026-10-25T16:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "buzdyak-300 -93",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-21T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -94",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-22T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -95",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-09T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -96",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-07-26T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -97",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-22T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -98",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-31T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -99",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-28T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -100",
+          "status": "sent",
+          "lastPurchaseAt": "2026-08-22T12:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -101",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -102",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -103",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -104",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "buzdyak-300 -105",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        }
+      ]
+    },
+    {
+      "storeId": "ufa-demo",
+      "sentAt": "2026-11-01T10:00:00+05:00",
+      "topic": "Возврат постоянных",
+      "message": "300 бонусов, если заглянете на этой неделе",
+      "channel": "Push",
+      "segment": "Под угрозой ухода",
+      "sent": 75,
+      "delivered": 72,
+      "errors": 3,
+      "cost": 2700,
+      "offerTracked": true,
+      "offerEndsAt": "2026-11-14T23:59:00+05:00",
+      "recipients": [
+        {
+          "id": "ufa-demo-Возв-1",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-23T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Воз-1-1",
+              "storeId": "ufa-demo",
+              "at": "2026-11-03T09:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "ufa-demo-Возв-2",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-28T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-3",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-19T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-4",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-07T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Воз-4-1",
+              "storeId": "ufa-demo",
+              "at": "2026-11-04T00:00:00+05:00",
+              "offerMatched": true
+            },
+            {
+              "id": "Воз-4-2",
+              "storeId": "ufa-demo",
+              "at": "2026-11-06T00:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "ufa-demo-Возв-5",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-18T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-6",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-16T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-7",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-28T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-8",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-27T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-9",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-17T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-10",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-08T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-11",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-25T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-12",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-25T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-13",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-09T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-14",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-10T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-15",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-19T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Воз-15-1",
+              "storeId": "ufa-demo",
+              "at": "2026-11-02T08:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "ufa-demo-Возв-16",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-08T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-17",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-29T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Воз-17-1",
+              "storeId": "ufa-demo",
+              "at": "2026-11-03T14:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "ufa-demo-Возв-18",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-19T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-19",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-22T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-20",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-13T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Воз-20-1",
+              "storeId": "ufa-demo",
+              "at": "2026-11-04T13:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "ufa-demo-Возв-21",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-28T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-22",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-10T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-23",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-24T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-24",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-10T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-25",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-08T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Воз-25-1",
+              "storeId": "ufa-demo",
+              "at": "2026-11-05T12:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "ufa-demo-Возв-26",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-20T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-27",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-22T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-28",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-14T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-29",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-15T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Воз-29-1",
+              "storeId": "ufa-demo",
+              "at": "2026-11-04T03:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "ufa-demo-Возв-30",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-10-13T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-31",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-06T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-32",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-03T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-33",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-03T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-34",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-13T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-35",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-09T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-36",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-05T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Воз-36-1",
+              "storeId": "ufa-demo",
+              "at": "2026-11-03T23:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "ufa-demo-Возв-37",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-06T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-38",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-26T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-39",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-04T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-40",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-04T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-41",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-21T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-42",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-08T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-43",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-05T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Воз-43-1",
+              "storeId": "ufa-demo",
+              "at": "2026-11-02T09:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "ufa-demo-Возв-44",
+          "status": "sent",
+          "lastPurchaseAt": "2026-08-19T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-45",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-23T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Воз-45-1",
+              "storeId": "ufa-demo",
+              "at": "2026-11-05T13:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "ufa-demo-Возв-46",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-09T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-47",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-24T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-48",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-19T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-49",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-26T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Воз-49-1",
+              "storeId": "ufa-demo",
+              "at": "2026-11-05T00:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "ufa-demo-Возв-50",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-18T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-51",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-16T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Воз-51-1",
+              "storeId": "ufa-demo",
+              "at": "2026-11-05T05:00:00+05:00",
+              "offerMatched": true
+            }
+          ]
+        },
+        {
+          "id": "ufa-demo-Возв-52",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-04T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-53",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-26T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-54",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-26T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-55",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-18T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-56",
+          "status": "sent",
+          "lastPurchaseAt": "2026-08-11T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-57",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-05T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-58",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-21T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-59",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-06T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-60",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-06T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-61",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-14T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Воз-61-1",
+              "storeId": "ufa-demo",
+              "at": "2026-11-04T05:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "ufa-demo-Возв-62",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-23T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-63",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-25T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-64",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-08T10:00:00+05:00",
+          "checks": [
+            {
+              "id": "Воз-64-1",
+              "storeId": "ufa-demo",
+              "at": "2026-11-04T09:00:00+05:00",
+              "offerMatched": true
+            },
+            {
+              "id": "Воз-64-2",
+              "storeId": "ufa-demo",
+              "at": "2026-11-06T09:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "ufa-demo-Возв-65",
+          "status": "sent",
+          "lastPurchaseAt": "2026-09-11T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-66",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-09T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-67",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-03T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-68",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-07T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-69",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-08-11T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-70",
+          "status": "delivered",
+          "lastPurchaseAt": "2026-09-06T10:00:00+05:00",
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-71",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-72",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-73",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        },
+        {
+          "id": "ufa-demo-Возв-74",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": [
+            {
+              "id": "Воз-74-1",
+              "storeId": "ufa-demo",
+              "at": "2026-11-04T21:00:00+05:00",
+              "offerMatched": false
+            }
+          ]
+        },
+        {
+          "id": "ufa-demo-Возв-75",
+          "status": "delivered",
+          "lastPurchaseAt": null,
+          "checks": []
+        }
+      ]
+    }
+  ]
+}

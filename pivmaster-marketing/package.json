@@ -1,0 +1,21 @@
+{
+  "name": "pivmaster-marketing",
+  "version": "1.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "demo": "MARKETING_DEMO=1 MARKETING_DB=./var/marketing.sqlite MARKETING_PUSH_REPORT=./var/push-report.json node seed-demo.mjs && MARKETING_DEMO=1 MARKETING_DB=./var/marketing.sqlite MARKETING_PUSH_REPORT=./var/push-report.json MARKETING_PUBLIC_STORES=1 node server.mjs",
+    "seed": "MARKETING_DEMO=1 MARKETING_DB=./var/marketing.sqlite MARKETING_PUSH_REPORT=./var/push-report.json node seed-demo.mjs",
+    "import": "node import.mjs",
+    "import:push": "node import-push.mjs",
+    "test": "node --test",
+    "sync:mcp": "node sync-mcp.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  }
+}
