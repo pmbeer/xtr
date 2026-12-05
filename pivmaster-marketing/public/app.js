@@ -1,5 +1,6 @@
 
 import {mechanics,source} from './knowledge.js';
+import {checklists} from './checklists.js';
 import {goals,statuses,platforms,windows,num,money,percent,signed,date,addDays,calcRomi,evaluatePromo,answer,findPlatforms,changeStore,monthlyReport,onlineBlocked} from './core.js';
 import {summarizePushReaction} from './analytics.js';
 
@@ -29,6 +30,7 @@ const configured=true;
 let store, stores=[], role='Кабинет партнёра', write=true, history=[], tab='', busy=false, noticeTimer, selectedPromo, budgetGroup=3000, budgetBlogger=10000, platform='Все площадки', modalSave, ukEnabled=false, network=null;
 const partnerTabs=[
   ['chat','Чат с агентом','Показатели точки и механики из базы знаний сети'],
+  ['library','Библиотека механик','Все механики А/Б/В с чек-листами внедрения'],
   ['journal','Журнал акций','План внедрения, базовые показатели и замеры эффекта'],
   ['pushes','Пуши точки','История рассылок магазина и отклик по KilBil'],
   ['funnel','Воронка','Конверсия новых покупателей по методике KilBil'],
@@ -41,6 +43,7 @@ const ukTabs=[
   ['bundles','Товарные связки','Совместные покупки и потенциал среднего чека'],
   ['warning','Раннее предупреждение','Сигналы падения выручки и клиентской базы'],
   ['network','Бонусы сети','Клиентская база и бонусы по точкам'],
+  ['uk-journal','Сводка акций сети','Что сработало по точкам · масштаб для УК'],
 ];
 const tabs=()=>ukEnabled?[...partnerTabs,...ukTabs]:partnerTabs;
 const defaultPrompts=['Как поднять выручку?','Как привлечь новых покупателей?','Посчитай ROMI листовок','Покажи эффективность пушей'];
@@ -89,6 +92,7 @@ function render() {
   $('#tabs').innerHTML=list.map(([id,label])=>'<button type="button" data-action="tab" data-value="'+id+'" aria-selected="'+(id===tab)+'">'+label+'</button>').join('');
   const views={
     chat:renderChat,
+    library:renderLibrary,
     journal:renderJournal,
     pushes:renderPushReports,
     funnel:renderFunnel,
@@ -99,6 +103,7 @@ function render() {
     bundles:renderBundles,
     warning:renderWarning,
     network:renderNetwork,
+    'uk-journal':renderUkJournal,
   };
   $('#view').innerHTML=(views[tab]??renderChat)();
 }
@@ -117,10 +122,19 @@ function metricPanel() {
     '<footer class="pm-muted">'+(live?'1С · '+h(live.salesDays)+'/'+h(live.expected)+' дн. · KilBil · '+h(live.kilbilDays)+'/'+h(live.expected)+' дн.<br>Последние данные: 1С '+h(date(live.newestSalesDay))+', KilBil '+h(date(live.newestKilbilDay)):(store.demo?'Демонстрационная витрина':'Витрина 1С / iiko и KilBil')+' · '+h(date(store.asOf)))+'</footer></section>';
 }
 function recommendation(m) {
-  return '<article class="pm-rec"><div class="pm-row">'+tag(m.goal+' · '+goals[m.goal],m.goal==='Б'?'green':'blue')+'</div><h3>'+h(m.name)+'</h3>'+
-    '<dl><dt>Когда</dt><dd>'+h(m.when)+'</dd><dt>Успех</dt><dd>'+h(m.kpi)+'</dd><dt>Риски и опыт сети</dt><dd>'+h(m.note==='—'?'Данных нет':m.note)+'</dd>'+(m.audience?'<dt>Аудитория</dt><dd>'+h(m.audience)+'</dd>':'')+'</dl>'+
-    '<div class="pm-estimate">'+(m.cost==null&&m.revenue==null?'Прогноз пока недоступен':'Гипотеза · затраты '+h(money(m.cost))+'<br>Выручка '+h(signed(m.revenue,' ₽',0))+' · ВП за вычетом затрат '+h(signed(m.profit,' ₽',0))+'<br>Порог выручки '+h(money(m.breakEven)))+'</div>'+
-    (write?'<div class="pm-inline">'+button('Запланировать','promo',m.id)+'</div>':'')+'</article>';
+  return '<article class="pm-rec"><div class="pm-row">'+tag(m.goal+' · '+goals[m.goal],m.goal==='Б'?'green':'blue')+tag(m.mark??'гипотеза',m.warnProfit?'amber':'')+'</div><h3>'+h(m.name)+'</h3>'+
+    '<dl>'+
+    '<dt>Проблема</dt><dd>'+h(m.problem??m.when)+'</dd>'+
+    '<dt>Доказательство</dt><dd>'+h(m.evidence??m.note)+'</dd>'+
+    (m.audience?'<dt>Аудитория</dt><dd>'+h(m.audience)+'</dd>':'')+
+    '<dt>Затраты</dt><dd>'+h(money(m.cost))+'</dd>'+
+    '<dt>Как проверяем</dt><dd>'+h(m.howWeCheck??'4 недели против «до» и контроля')+'</dd>'+
+    '<dt>Успех, если</dt><dd>'+h(m.kpi)+'</dd>'+
+    '<dt>Риски</dt><dd>'+h(m.note==='—'?'Данных нет':m.note)+'</dd>'+
+    '</dl>'+
+    '<div class="pm-estimate">'+(m.cost==null&&m.revenue==null?'Прогноз пока недоступен':(m.warnProfit?'⚠ Риск для ВП · ':'')+'Затраты '+h(money(m.cost))+'<br>Выручка '+h(signed(m.revenue,' ₽',0))+' · ВП за вычетом затрат '+h(signed(m.profit,' ₽',0))+'<br>Порог выручки '+h(money(m.breakEven)))+'</div>'+
+    (m.checklist?.length?'<details class="pm-checklist"><summary>Чек-лист внедрения</summary><ol class="pm-list">'+m.checklist.map(s=>'<li>'+h(s)+'</li>').join('')+'</ol></details>':'')+
+    (write?'<div class="pm-inline">'+button('Внедрить','promo',m.id)+'</div>':'')+'</article>';
 }
 function renderReply(r) {
   return '<article class="pm-reply"><strong>'+h(r.title)+'</strong><p>'+h(r.body)+'</p>'+
@@ -248,7 +262,32 @@ function renderNetwork(){
   const t=n.totals;
   return kpis([['Регистраций',num(t.registrations),'по доступным точкам'],['Активных',num(t.active),'покупают сейчас'],['Баланс бонусов',money(t.balance),'на руках'],['Доля списания',percent(t.redeemShare,1),'списано / начислено']])+
     panel('Сравнение точек',table(['Точка','Регистрации','Доля карт','Возврат 30 дн.','Частота','Списания'],n.byStore.map(s=>[h(s.name),h(num(s.registrations)),h(percent(s.cardShare,1)),h(percent(s.return30,0)),h(num(s.frequency,1)),h(percent(s.redeemShare,1))])))+
-    (n.anomalies?.length?panel('Аномалии бонусов',table(['Точка','Тип','Описание','Значение','День'],n.anomalies.map(a=>[h(a.storeName),h(a.type),h(a.severity),h(num(a.value)),h(a.day??'—')]))):'');
+    (n.anomalies?.length?panel('Аномалии бонусов',table(['Точка','Тип','Описание','Значение','День'],n.anomalies.map(a=>[h(a.storeName),h(a.type),h(a.description??'—'),h(num(a.value)),h(a.day??'—')]))):'');
+}
+function renderLibrary(){
+  return '<div class="pm-stack">'+Object.entries(goals).map(([goal,title])=>{
+    const rows=mechanics.filter(m=>m.goal===goal);
+    return panel(goal+' · '+title, '<div class="pm-cardgrid pm-libgrid">'+rows.map(m=>{
+      const e=store.estimates?.[m.id];
+      const steps=checklists[m.id]??e?.steps??[];
+      return '<article class="pm-mini"><div class="pm-row"><h3>'+h(m.name)+'</h3>'+tag(m.id,'blue')+'</div>'+
+        detail([['Когда',m.when],['KPI',m.kpi],['Опыт сети',m.note],['Оценка затрат',money(e?.cost)],['Ожид. выручка',money(e?.revenue)]])+
+        (steps.length?'<details><summary>Чек-лист</summary><ol class="pm-list">'+steps.map(s=>'<li>'+h(s)+'</li>').join('')+'</ol></details>':'')+
+        (write?'<div class="pm-inline">'+button('Запланировать','promo',m.id,true)+'</div>':'')+
+        '</article>';
+    }).join('')+'</div>','Библиотека §6 · только эти механики');
+  }).join('')+'</div>';
+}
+function renderUkJournal(){
+  const rows=network?.promos??[];
+  if(!rows.length)return panel('Сводка акций сети',blank('Нет акций по доступным точкам.'));
+  const ok=rows.filter(p=>p.verdict==='Работает — масштабировать');
+  const bad=rows.filter(p=>/снять|частично/i.test(p.verdict??''));
+  return kpis([['Акций в срезе',num(rows.length),'все доступные точки'],['Масштабировать',num(ok.length),'вердикт положительный','pm-good'],['Снять / изменить',num(bad.length),'съедали ВП или без эффекта','pm-bad'],['Кампаний ROMI',num(network?.campaigns?.length??0),'с метками']])+
+    panel('Журнал сети',table(['Точка','Механика','Цель','Статус','ВП','Вердикт'],rows.map(p=>[
+      h(p.storeName),h(p.name),h(p.goal),tag(p.status,statusTone(p.status)),
+      '<strong class="'+tone(p.net)+'">'+h(signed(p.net,' ₽',0))+'</strong>',h(p.verdict??'—'),
+    ])),'Раз в месяц маркетолог УК получает сводку: какие механики дали эффект');
 }
 function renderJournal() {
   const list=store.promos;

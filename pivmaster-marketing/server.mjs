@@ -14,6 +14,8 @@ import {parseStores,discoverStores} from './pvbd.mjs';
 import {
   buildFunnel,buildLtv,buildBonusEconomics,buildBundles,evaluateEarlyWarning,buildNetworkBonuses,summarizePushReaction
 } from './public/analytics.js';
+import {toolCatalog,runTool} from './agent/tools.mjs';
+import {systemPrompt} from './agent/prompt.mjs';
 
 const root=dirname(fileURLToPath(import.meta.url));
 const port=Number(process.env.PORT??8080);
@@ -36,7 +38,7 @@ if(jwtSecret&&jwtSecret.length<32)throw new Error('MARKETING_JWT_SECRET долж
 let prefix=(process.env.MARKETING_BASE_PATH??'').replace(/\/$/,'');
 if(prefix&&!/^\/[A-Za-z0-9_/-]+$/.test(prefix))throw new Error('Проверьте MARKETING_BASE_PATH.');
 const contentTypes={'.html':'text/html;charset=utf-8','.css':'text/css;charset=utf-8','.js':'text/javascript;charset=utf-8'};
-const assets=new Set(['index.html','brand.css','themes.css','marketing.css','app.js','core.js','data.js','knowledge.js','analytics.js']);
+const assets=new Set(['index.html','brand.css','themes.css','marketing.css','app.js','core.js','data.js','knowledge.js','analytics.js','checklists.js']);
 const webHeaders={'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'",'Cache-Control':'no-store'};
 const reply=(res,code,data,headers={})=>{res.writeHead(code,{...webHeaders,...headers,'Content-Type':'application/json;charset=utf-8'});res.end(JSON.stringify(data));};
 
@@ -131,12 +133,35 @@ async function serve(req,res){
     const zoneRank={red:0,yellow:1,green:2};
     const warnings=enriched.map(s=>s.analytics.warning).filter(Boolean).sort((a,b)=>zoneRank[a.zone]-zoneRank[b.zone]);
     const bundleRows=enriched.flatMap(s=>(s.analytics.bundles?.pairs??[]).map(p=>({...p,storeId:s.id,storeName:s.name})));
+    const promos=enriched.flatMap(s=>(s.promos??[]).map(p=>({
+      storeId:s.id,storeName:s.name,id:p.id,name:p.name,goal:p.goal,status:p.status,
+      verdict:p.verdict,net:p.net,start:p.start,end:p.end,mechanic:p.mechanic,
+    })));
+    const campaigns=enriched.flatMap(s=>(s.campaigns??[]).map(c=>({
+      storeId:s.id,storeName:s.name,id:c.id,name:c.name,tag:c.tag,channel:c.channel,start:c.start,
+    })));
     return reply(res,200,{
       bonuses:buildNetworkBonuses(enriched),
       warnings,
       bundles:buildBundles(bundleRows,{margin:0.4}),
+      promos,
+      campaigns,
       stores:enriched.map(s=>({id:s.id,name:s.name,city:s.city})),
+      tools:toolCatalog,
+      systemPrompt,
     });
+  }
+  if(path==='/api/tools'&&req.method==='GET'){
+    return reply(res,200,{tools:toolCatalog,systemPrompt,document:'Регламент · §11'});
+  }
+  if(path==='/api/tools'&&req.method==='POST'&&(demoEnabled||['marketing','leadership'].includes(user.role))){
+    let data; try{data=await parse(req);}catch{return reply(res,400,{error:'Проверьте формат запроса.'});}
+    const store=readStore(data?.storeId);
+    if(!store||!canRead(user,store.id))return reply(res,404,{error:'Точка недоступна.'});
+    try{
+      const result=runTool(data.tool,enrichStore(store),data.args??{},{pushReports:await readPushReports(store.id)});
+      return reply(res,200,{result});
+    }catch(e){return reply(res,400,{error:e.message});}
   }
   const match=path.match(/^\/api\/stores\/([\w-]{1,64})(?:\/(chat|change))?$/);
   if(!match||!canRead(user,match[1]))return reply(res,404,{error:'Точка недоступна.'});

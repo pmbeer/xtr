@@ -1,4 +1,5 @@
 import { knowledge, mechanics, source } from './knowledge.js';
+import { checklists } from './checklists.js';
 
 export const goals = {А:'Новые покупатели', Б:'Возвращаемость', В:'Средний чек и строки'};
 export const statuses = ['Запланирована','Запущена','Идёт замер','Завершена','Остановлена'];
@@ -82,11 +83,24 @@ export function evaluatePromo(m, weeks, goal) {
 export function recommend(store, goal) {
   const unavailable = new Set((store.promos??[]).filter(p=>['Запущена','Идёт замер','Запланирована'].includes(p.status)||/снять|частично/i.test(p.verdict??'')).map(p=>p.mechanic));
   const order={А:['А1','А3','А2','А6','А7'],Б:['Б2','Б1','Б3','Б6'],В:['В8','В1','В5','В3']};
+  const worst=(store.metrics??[]).filter(m=>m.goal===goal&&m.peer>0&&Number.isFinite(m.value)).sort((a,b)=>a.value/a.peer-b.value/b.peer)[0];
   return (order[goal]??[]).filter(id=>!unavailable.has(id)).slice(0,3).map(id => {
     const item=mechanics.find(m=>m.id===id);
     const estimate=store.estimates?.[id]??{};
     const gross=scale(estimate.revenue,store.margin);
-    return {...item,...estimate,profit:Number.isFinite(gross)&&Number.isFinite(estimate.cost)?gross-estimate.cost:null,breakEven:ratio(estimate.cost,store.margin)};
+    const profit=Number.isFinite(gross)&&Number.isFinite(estimate.cost)?gross-estimate.cost:null;
+    const warnProfit=/1\+1|рыбный четверг/i.test(item.name+' '+(item.note??''));
+    return {
+      ...item,...estimate,
+      profit,breakEven:ratio(estimate.cost,store.margin),
+      problem:worst?`${worst.label}: ${num(worst.value)}${worst.unit} против ${num(worst.peer)}${worst.unit} у похожих точек`:item.when,
+      evidence:item.note==='—'?'Гипотеза · данных сети мало':`Разбор сети: ${item.note}`,
+      howWeCheck:'4 недели против «до» и контроля (20% / похожие точки / год назад)',
+      steps:estimate.steps?.length?estimate.steps:(checklists[id]??[]),
+      checklist:checklists[id]??estimate.steps??[],
+      mark:warnProfit?'разбор сети · риск ВП':'гипотеза',
+      warnProfit,
+    };
   });
 }
 export function identifyGoal(store) {

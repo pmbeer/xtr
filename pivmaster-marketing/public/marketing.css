@@ -151,6 +151,10 @@ body { color:var(--pm-ink); background:linear-gradient(125deg,#dce8f8 0%,#edf0f7
 .pm-push summary::-webkit-details-marker { display: none; }
 .pm-push[open] summary { border-bottom: 1px solid #eef2f5; background: #f8fafc; }
 .pm-push .pm-pad { padding-top: 8px; }
+.pm-checklist { margin-top: 8px; font-size: 13px; }
+.pm-checklist summary { cursor: pointer; color: #355263; font-weight: 700; }
+.pm-libgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 18px 17px; }
 @media (max-width: 640px) {
-  .pm-kpis-tight { grid-template-columns: 1fr 1fr; }
+  .pm-kpis-tight, .pm-libgrid { grid-template-columns: 1fr 1fr; }
+  .pm-libgrid { grid-template-columns: 1fr; }
 }
