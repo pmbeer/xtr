@@ -1,11 +1,46 @@
 {
-  "name": "Охота за Симбой",
+  "name": "Симба",
   "short_name": "Симба",
-  "description": "AR-воспоминания: найди живого Симбу через камеру",
-  "start_url": "./",
+  "description": "Найди живого Симбу через камеру — воспоминания как охота",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "fullscreen"
+  ],
+  "orientation": "portrait",
   "background_color": "#1a120c",
   "theme_color": "#1a120c",
-  "orientation": "portrait",
-  "lang": "ru"
+  "lang": "ru",
+  "categories": [
+    "entertainment",
+    "photo"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }

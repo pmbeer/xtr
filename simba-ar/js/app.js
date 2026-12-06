@@ -25,11 +25,18 @@ const state = {
 };
 
 const el = {
+  install: document.getElementById("screen-install"),
   start: document.getElementById("screen-start"),
   hunt: document.getElementById("screen-hunt"),
   album: document.getElementById("screen-album"),
+  installHero: document.getElementById("install-hero"),
   heroPhoto: document.getElementById("hero-photo"),
   btnStart: document.getElementById("btn-start"),
+  btnInstallHelp: document.getElementById("btn-install-help"),
+  btnOpenAnyway: document.getElementById("btn-open-anyway"),
+  btnCoachClose: document.getElementById("btn-coach-close"),
+  installCoach: document.getElementById("install-coach"),
+  installHint: document.getElementById("install-hint"),
   camera: document.getElementById("camera"),
   fx: document.getElementById("fx"),
   world: document.getElementById("world"),
@@ -53,6 +60,38 @@ const el = {
   btnCall: document.getElementById("btn-call"),
   btnPlay: document.getElementById("btn-play"),
 };
+
+function isStandaloneApp() {
+  return (
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true
+  );
+}
+
+function isIOS() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function isSafari() {
+  const ua = navigator.userAgent;
+  const isWebkit = /WebKit/i.test(ua);
+  const isChromeLike = /CriOS|FxiOS|OPiOS|EdgiOS|Chrome|Android/i.test(ua) && !/Safari/i.test(ua);
+  // iOS Safari includes "Safari"; Chrome on iOS includes CriOS
+  if (/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)) return false;
+  return isWebkit && /Safari/i.test(ua);
+}
+
+function showAppHome() {
+  el.install?.classList.add("hidden");
+  el.start.classList.remove("hidden");
+  localStorage.setItem("simba-installed-ok", "1");
+}
+
+function showInstallGate() {
+  el.install?.classList.remove("hidden");
+  el.start.classList.add("hidden");
+}
 
 function showToast(msg, ms = 2200) {
   el.toast.textContent = msg;
@@ -559,6 +598,10 @@ function renderAlbum() {
 
 /* —— Boot —— */
 async function boot() {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+
   const res = await fetch("poses.json");
   state.poses = await res.json();
   updateCounts();
@@ -568,6 +611,22 @@ async function boot() {
     state.poses.find((p) => p.id === "hello") ||
     state.poses[state.poses.length - 1];
   el.heroPhoto.src = hero.photo;
+  if (el.installHero) el.installHero.src = hero.photo;
+
+  // Installer gate: in browser show "Add to Home Screen"; in standalone open the app.
+  const forceApp = new URLSearchParams(location.search).has("app");
+  if (isStandaloneApp() || forceApp || localStorage.getItem("simba-force-app") === "1") {
+    showAppHome();
+  } else {
+    showInstallGate();
+    if (!isIOS()) {
+      el.installHint.textContent =
+        "На Android: меню браузера → «Установить приложение» / «На главный экран».";
+    } else if (!isSafari()) {
+      el.installHint.textContent =
+        "Сейчас не Safari. Нажми «Поделиться» в этом приложении → Safari, затем установи оттуда.";
+    }
+  }
 
   el.btnStart.addEventListener("click", startHunt);
   el.btnKeep.addEventListener("click", keepCatch);
@@ -577,8 +636,17 @@ async function boot() {
   el.btnBackHunt.addEventListener("click", backToHunt);
   el.btnCall.addEventListener("click", callSimba);
   el.btnPlay.addEventListener("click", playWithSimba);
+  el.btnInstallHelp?.addEventListener("click", () => {
+    el.installCoach.classList.remove("hidden");
+  });
+  el.btnCoachClose?.addEventListener("click", () => {
+    el.installCoach.classList.add("hidden");
+  });
+  el.btnOpenAnyway?.addEventListener("click", () => {
+    localStorage.setItem("simba-force-app", "1");
+    showAppHome();
+  });
 
-  // Preload a few sprites
   state.poses.slice(0, 8).forEach((p) => {
     const img = new Image();
     img.src = p.sprite;
@@ -587,5 +655,5 @@ async function boot() {
 
 boot().catch((e) => {
   console.error(e);
-  el.btnStart.textContent = "Ошибка загрузки";
+  if (el.btnStart) el.btnStart.textContent = "Ошибка загрузки";
 });
