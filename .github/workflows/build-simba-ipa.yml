@@ -37,10 +37,11 @@ jobs:
         run: |
           rm -rf SimbaApp/SimbaApp/www
           mkdir -p SimbaApp/SimbaApp/www
-          cp -a simba-ar/. SimbaApp/SimbaApp/www/
-          # Ensure native flag still present in bundled JS
-          grep -q '__SIMBA_NATIVE__' SimbaApp/SimbaApp/www/js/app.js || \
-            sed -i '' 's/const forceApp =/const forceApp = window.__SIMBA_NATIVE__ === true ||/' SimbaApp/SimbaApp/www/js/app.js
+          # Never bundle the download/ IPA into the app (nested .ipa bloat).
+          tar -C simba-ar --exclude='download' -cf - . | tar -C SimbaApp/SimbaApp/www -xf -
+          test -f SimbaApp/SimbaApp/www/js/app.js
+          test ! -e SimbaApp/SimbaApp/www/download
+          grep -q '__SIMBA_NATIVE__' SimbaApp/SimbaApp/www/js/app.js
 
       - name: Build IPA
         working-directory: SimbaApp
