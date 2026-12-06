@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Симба" />
+  <meta name="application-name" content="Симба" />
+  <meta name="theme-color" content="#1a120c" />
+  <meta name="description" content="Установи на iPhone: найди живого Симбу через камеру" />
+  <title>Симба</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Install gate (shown in Safari before Add to Home Screen) -->
+    <section id="screen-install" class="screen screen-install">
+      <div class="install-bg">
+        <img id="install-hero" class="install-hero" alt="Симба" />
+        <div class="install-fade"></div>
+      </div>
+      <div class="install-panel">
+        <img class="install-icon" src="icons/icon-192.png" width="72" height="72" alt="" />
+        <p class="brand">Симба</p>
+        <h1>Установить на iPhone</h1>
+        <p class="lede">Открой эту страницу в <strong>Safari</strong> и добавь на домашний экран — появится иконка приложения, как из App Store.</p>
+
+        <ol class="install-steps" id="install-steps">
+          <li><span class="step-num">1</span> Нажми кнопку <strong>Поделиться</strong> <span class="ios-share" aria-hidden="true">􀈂</span> внизу Safari</li>
+          <li><span class="step-num">2</span> Выбери <strong>«На экран „Домой“»</strong></li>
+          <li><span class="step-num">3</span> Нажми <strong>Добавить</strong> — готово</li>
+        </ol>
+
+        <button type="button" id="btn-install-help" class="btn-primary">
+          Показать, куда нажать
+        </button>
+        <button type="button" id="btn-open-anyway" class="btn-ghost-light">
+          Уже установлено — открыть
+        </button>
+        <p class="hint" id="install-hint">Если открыто не в Safari — скопируй ссылку и открой в Safari.</p>
+      </div>
+    </section>
+
+    <!-- Hero / start (standalone app) -->
+    <section id="screen-start" class="screen screen-start hidden">
+      <div class="hero-glow"></div>
+      <div class="hero-photo-wrap">
+        <img id="hero-photo" class="hero-photo" alt="Симба" />
+        <div class="hero-vignette"></div>
+      </div>
+      <div class="hero-copy">
+        <p class="brand">Симба</p>
+        <h1>Найди рыжего<br />в своём мире</h1>
+        <p class="lede">Наведи камеру — Симба появится рядом, будет играть и бегать, как живой. Погладь его, чтобы сохранить воспоминание.</p>
+        <button type="button" id="btn-start" class="btn-primary">
+          <span class="btn-paw"></span>
+          Начать охоту
+        </button>
+        <p class="hint">Нужны камера и датчики движения</p>
+      </div>
+    </section>
+
+    <!-- AR hunt -->
+    <section id="screen-hunt" class="screen screen-hunt hidden">
+      <video id="camera" playsinline autoplay muted></video>
+      <canvas id="fx"></canvas>
+      <div id="world" class="world"></div>
+
+      <header class="hud-top">
+        <button type="button" id="btn-album" class="chip" aria-label="Альбом">
+          <span id="catch-count">0</span>/<span id="catch-total">0</span>
+        </button>
+        <div class="status-pill" id="status-pill">Ищем Симбу…</div>
+        <button type="button" id="btn-home" class="chip chip-icon" aria-label="Домой">✕</button>
+      </header>
+
+      <aside class="radar" id="radar" aria-hidden="true">
+        <div class="radar-ring"></div>
+        <div class="radar-ring delay"></div>
+        <div class="radar-you"></div>
+        <div id="radar-blips"></div>
+      </aside>
+
+      <div id="toast" class="toast hidden"></div>
+
+      <footer class="hud-bottom">
+        <button type="button" id="btn-call" class="btn-secondary">Позвать</button>
+        <button type="button" id="btn-play" class="btn-primary btn-compact">Играть</button>
+      </footer>
+
+      <div id="catch-sheet" class="catch-sheet hidden">
+        <div class="catch-card">
+          <img id="catch-photo" alt="" />
+          <h2 id="catch-title"></h2>
+          <p id="catch-caption"></p>
+          <button type="button" id="btn-keep" class="btn-primary">Сохранить в альбом</button>
+          <button type="button" id="btn-dismiss" class="btn-ghost">Продолжить охоту</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Album -->
+    <section id="screen-album" class="screen screen-album hidden">
+      <header class="album-header">
+        <button type="button" id="btn-back-hunt" class="chip chip-icon">←</button>
+        <h1>Воспоминания</h1>
+        <span class="chip" id="album-count">0</span>
+      </header>
+      <div id="album-grid" class="album-grid"></div>
+      <p id="album-empty" class="album-empty">Пока пусто. Найди Симбу в камере и погладь его.</p>
+    </section>
+
+    <!-- Install help overlay -->
+    <div id="install-coach" class="install-coach hidden" role="dialog" aria-modal="true">
+      <div class="coach-card">
+        <h2>Как поставить Симбу</h2>
+        <p>Только через <strong>Safari</strong> (не Chrome / Telegram).</p>
+        <div class="coach-visual">
+          <div class="coach-bar">
+            <span class="coach-share">□↑</span>
+            <span>Поделиться</span>
+          </div>
+          <div class="coach-arrow">↓</div>
+          <div class="coach-row">＋ На экран «Домой»</div>
+        </div>
+        <button type="button" id="btn-coach-close" class="btn-primary">Понятно</button>
+      </div>
+      <div class="coach-finger" aria-hidden="true">↑</div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+name: Build Simba iPhone IPA
+
+on:
+  push:
+    branches: ['cursor/simba-ar-hunt-0dc9', main]
+    paths:
+      - 'SimbaApp/**'
+      - 'simba-ar/**'
+      - '.github/workflows/build-simba-ipa.yml'
+  pull_request:
+    paths:
+      - 'SimbaApp/**'
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-14
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer || \
+          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          xcodebuild -version
+
+      - name: Sync www from simba-ar
+        run: |
+          rm -rf SimbaApp/SimbaApp/www
+          mkdir -p SimbaApp/SimbaApp/www
+          cp -a simba-ar/. SimbaApp/SimbaApp/www/
+          # Ensure native flag still present in bundled JS
+          grep -q '__SIMBA_NATIVE__' SimbaApp/SimbaApp/www/js/app.js || \
+            sed -i '' 's/const forceApp =/const forceApp = window.__SIMBA_NATIVE__ === true ||/' SimbaApp/SimbaApp/www/js/app.js
+
+      - name: Build IPA
+        working-directory: SimbaApp
+        run: |
+          chmod +x Scripts/build-ipa.sh
+          ./Scripts/build-ipa.sh
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Simba-iPhone-IPA
+          path: |
+            SimbaApp/dist/Simba.ipa
+            SimbaApp/dist/SimbaApp.ipa
+          retention-days: 90
+          if-no-files-found: error
+
+      - name: Upload build log hint
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Simba-build-debug
+          path: SimbaApp/build
+          retention-days: 7
+          if-no-files-found: ignore
