@@ -1,0 +1,330 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		C88446CCA719475A8D7EABC2 /* ARHuntContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 903650408AA9428692F3D6B7 /* ARHuntContainer.swift */; };
+		71E86970D6B048CE836545C3 /* SimbaEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B18C92ADF03C4244BB724297 /* SimbaEntity.swift */; };
+		B143BFAB2870476D83653E74 /* SimbaHuntApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78BBE2EA6A14CA5BC067C49 /* SimbaHuntApp.swift */; };
+		6DBFED7D10AE48CB9AF800F7 /* AlbumStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF773E1C33024EE0A8A27F8D /* AlbumStore.swift */; };
+		0F37698EF821418991E5D3D9 /* PoseCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A8D9FFAB2734A0EB98C1D4B /* PoseCatalog.swift */; };
+		9BCF6790EEC9480E876AE567 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 716655D01FA944D0B568A03B /* Theme.swift */; };
+		A748647FA8F9482B968BE5E8 /* AlbumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07788E631B1F40B2B4582E6C /* AlbumView.swift */; };
+		578717C47886478D9B6E118D /* CatchSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B120245DC044E1482C0EC3C /* CatchSheet.swift */; };
+		04EBD64CD553493D9F3B16D2 /* HuntView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF654FF1078D4C489B3A851E /* HuntView.swift */; };
+		57474FC9CAB0407985429E35 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 021EE78C3CF54615A8AAD999 /* RootView.swift */; };
+		0EA55500C6954B5A849043E5 /* StartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1D9854C27164E69BABFB36C /* StartView.swift */; };
+		F45B118AEBE740DDA3DC37CB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E71F0036A9024ED39F715F39 /* Assets.xcassets */; };
+		E71BC8BAFC1B4868965640AD /* poses.json in Resources */ = {isa = PBXBuildFile; fileRef = 8111813571CA4A908B3F27FF /* poses.json */; };
+		A33B6969594A46A98D8791A0 /* ARKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3DF81B31C2E04B528FA2EA99 /* ARKit.framework */; };
+		43F4BB1C59EB4DD38B8F1B80 /* RealityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 939902C9584C4E548D4C470A /* RealityKit.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		3073F97FFEBC409582FF88FF /* SimbaHunt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SimbaHunt.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		903650408AA9428692F3D6B7 /* ARHuntContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARHuntContainer.swift; sourceTree = "<group>"; };
+		B18C92ADF03C4244BB724297 /* SimbaEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimbaEntity.swift; sourceTree = "<group>"; };
+		B78BBE2EA6A14CA5BC067C49 /* SimbaHuntApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimbaHuntApp.swift; sourceTree = "<group>"; };
+		BF773E1C33024EE0A8A27F8D /* AlbumStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumStore.swift; sourceTree = "<group>"; };
+		8A8D9FFAB2734A0EB98C1D4B /* PoseCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoseCatalog.swift; sourceTree = "<group>"; };
+		716655D01FA944D0B568A03B /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		07788E631B1F40B2B4582E6C /* AlbumView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumView.swift; sourceTree = "<group>"; };
+		4B120245DC044E1482C0EC3C /* CatchSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatchSheet.swift; sourceTree = "<group>"; };
+		AF654FF1078D4C489B3A851E /* HuntView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HuntView.swift; sourceTree = "<group>"; };
+		021EE78C3CF54615A8AAD999 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		D1D9854C27164E69BABFB36C /* StartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartView.swift; sourceTree = "<group>"; };
+		E71F0036A9024ED39F715F39 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8111813571CA4A908B3F27FF /* poses.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = poses.json; sourceTree = "<group>"; };
+		04F36E14FA174FEAB28EB797 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		3DF81B31C2E04B528FA2EA99 /* ARKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ARKit.framework; path = System/Library/Frameworks/ARKit.framework; sourceTree = SDKROOT; };
+		939902C9584C4E548D4C470A /* RealityKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = RealityKit.framework; path = System/Library/Frameworks/RealityKit.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3A24B619D7EB479987DE688D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A33B6969594A46A98D8791A0 /* ARKit.framework in Frameworks */,
+				43F4BB1C59EB4DD38B8F1B80 /* RealityKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1DE69EEFD03543C191DA1535 = {
+			isa = PBXGroup;
+			children = (
+				2C5451D7DAC547788EC92FBE /* SimbaHunt */,
+				1EBDEBFEBEB54A0B9F320BF6 /* Products */,
+				58C11D9B77CC454BA958D5C1 /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		1EBDEBFEBEB54A0B9F320BF6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3073F97FFEBC409582FF88FF /* SimbaHunt.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		58C11D9B77CC454BA958D5C1 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				3DF81B31C2E04B528FA2EA99 /* ARKit.framework */,
+				939902C9584C4E548D4C470A /* RealityKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		0C7D80392BAC473AA5726A31 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B78BBE2EA6A14CA5BC067C49 /* SimbaHuntApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		841E6785E6CD4DF9BE734EFF /* AR */ = {
+			isa = PBXGroup;
+			children = (
+				903650408AA9428692F3D6B7 /* ARHuntContainer.swift */,
+				B18C92ADF03C4244BB724297 /* SimbaEntity.swift */,
+			);
+			path = AR;
+			sourceTree = "<group>";
+		};
+		637A745ED6DF4F86A48E41DE /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				BF773E1C33024EE0A8A27F8D /* AlbumStore.swift */,
+				8A8D9FFAB2734A0EB98C1D4B /* PoseCatalog.swift */,
+				716655D01FA944D0B568A03B /* Theme.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		1BEDC75A5EC940FFA3A97CF7 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				07788E631B1F40B2B4582E6C /* AlbumView.swift */,
+				4B120245DC044E1482C0EC3C /* CatchSheet.swift */,
+				AF654FF1078D4C489B3A851E /* HuntView.swift */,
+				021EE78C3CF54615A8AAD999 /* RootView.swift */,
+				D1D9854C27164E69BABFB36C /* StartView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		495EAF9415054EA1892A44DD /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8111813571CA4A908B3F27FF /* poses.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		2C5451D7DAC547788EC92FBE /* SimbaHunt */ = {
+			isa = PBXGroup;
+			children = (
+				0C7D80392BAC473AA5726A31 /* App */,
+				841E6785E6CD4DF9BE734EFF /* AR */,
+				637A745ED6DF4F86A48E41DE /* Models */,
+				1BEDC75A5EC940FFA3A97CF7 /* Views */,
+				495EAF9415054EA1892A44DD /* Resources */,
+				E71F0036A9024ED39F715F39 /* Assets.xcassets */,
+				04F36E14FA174FEAB28EB797 /* Info.plist */,
+			);
+			path = SimbaHunt;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6F8EA2BCFB15468080B92E6B /* SimbaHunt */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4B2A89C364184A3294F9C8BF /* Build configuration list for PBXNativeTarget "SimbaHunt" */;
+			buildPhases = (
+				1E5601A457BE49E4A97A4FB7 /* Sources */,
+				3A24B619D7EB479987DE688D /* Frameworks */,
+				BB1F3F2775DE4EB2A84AE030 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SimbaHunt;
+			productName = SimbaHunt;
+			productReference = 3073F97FFEBC409582FF88FF /* SimbaHunt.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CE3782EA214D4EDC82F39ABC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = 3D2C04F5072E46D9A11BE265 /* Build configuration list for PBXProject "SimbaHunt" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ru;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ru,
+				Base,
+			);
+			mainGroup = 1DE69EEFD03543C191DA1535;
+			productRefGroup = 1EBDEBFEBEB54A0B9F320BF6 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6F8EA2BCFB15468080B92E6B /* SimbaHunt */,
+			);
+			};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BB1F3F2775DE4EB2A84AE030 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F45B118AEBE740DDA3DC37CB /* Assets.xcassets in Resources */,
+				E71BC8BAFC1B4868965640AD /* poses.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1E5601A457BE49E4A97A4FB7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C88446CCA719475A8D7EABC2 /* ARHuntContainer.swift in Sources */,
+				71E86970D6B048CE836545C3 /* SimbaEntity.swift in Sources */,
+				B143BFAB2870476D83653E74 /* SimbaHuntApp.swift in Sources */,
+				6DBFED7D10AE48CB9AF800F7 /* AlbumStore.swift in Sources */,
+				0F37698EF821418991E5D3D9 /* PoseCatalog.swift in Sources */,
+				9BCF6790EEC9480E876AE567 /* Theme.swift in Sources */,
+				A748647FA8F9482B968BE5E8 /* AlbumView.swift in Sources */,
+				578717C47886478D9B6E118D /* CatchSheet.swift in Sources */,
+				04EBD64CD553493D9F3B16D2 /* HuntView.swift in Sources */,
+				57474FC9CAB0407985429E35 /* RootView.swift in Sources */,
+				0EA55500C6954B5A849043E5 /* StartView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		715A871266924EB0AF050704 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		86E3BE81F7DF4491BF0D8BBB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = NO;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		43E04B4152D7492A90B8C9A6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SimbaHunt/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.simba.hunt;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D85C34D0A2E8424199A79618 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SimbaHunt/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.simba.hunt;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3D2C04F5072E46D9A11BE265 /* Build configuration list for PBXProject "SimbaHunt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				715A871266924EB0AF050704 /* Debug */,
+				86E3BE81F7DF4491BF0D8BBB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4B2A89C364184A3294F9C8BF /* Build configuration list for PBXNativeTarget "SimbaHunt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				43E04B4152D7492A90B8C9A6 /* Debug */,
+				D85C34D0A2E8424199A79618 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = CE3782EA214D4EDC82F39ABC /* Project object */;
+}

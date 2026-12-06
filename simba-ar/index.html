@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#1a120c" />
+  <title>Охота за Симбой</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+</head>
+<body>
+  <div id="app">
+    <!-- Hero / start -->
+    <section id="screen-start" class="screen screen-start">
+      <div class="hero-glow"></div>
+      <div class="hero-photo-wrap">
+        <img id="hero-photo" class="hero-photo" alt="Симба" />
+        <div class="hero-vignette"></div>
+      </div>
+      <div class="hero-copy">
+        <p class="brand">Симба</p>
+        <h1>Найди рыжего<br />в своём мире</h1>
+        <p class="lede">Наведи камеру — Симба появится рядом, будет играть и бегать, как живой. Погладь его, чтобы сохранить воспоминание.</p>
+        <button type="button" id="btn-start" class="btn-primary">
+          <span class="btn-paw"></span>
+          Начать охоту
+        </button>
+        <p class="hint">Нужны камера и датчики движения</p>
+      </div>
+    </section>
+
+    <!-- AR hunt -->
+    <section id="screen-hunt" class="screen screen-hunt hidden">
+      <video id="camera" playsinline autoplay muted></video>
+      <canvas id="fx"></canvas>
+      <div id="world" class="world"></div>
+
+      <header class="hud-top">
+        <button type="button" id="btn-album" class="chip" aria-label="Альбом">
+          <span id="catch-count">0</span>/<span id="catch-total">0</span>
+        </button>
+        <div class="status-pill" id="status-pill">Ищем Симбу…</div>
+        <button type="button" id="btn-home" class="chip chip-icon" aria-label="Домой">✕</button>
+      </header>
+
+      <aside class="radar" id="radar" aria-hidden="true">
+        <div class="radar-ring"></div>
+        <div class="radar-ring delay"></div>
+        <div class="radar-you"></div>
+        <div id="radar-blips"></div>
+      </aside>
+
+      <div id="toast" class="toast hidden"></div>
+
+      <footer class="hud-bottom">
+        <button type="button" id="btn-call" class="btn-secondary">Позвать</button>
+        <button type="button" id="btn-play" class="btn-primary btn-compact">Играть</button>
+      </footer>
+
+      <!-- Catch overlay -->
+      <div id="catch-sheet" class="catch-sheet hidden">
+        <div class="catch-card">
+          <img id="catch-photo" alt="" />
+          <h2 id="catch-title"></h2>
+          <p id="catch-caption"></p>
+          <button type="button" id="btn-keep" class="btn-primary">Сохранить в альбом</button>
+          <button type="button" id="btn-dismiss" class="btn-ghost">Продолжить охоту</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Album -->
+    <section id="screen-album" class="screen screen-album hidden">
+      <header class="album-header">
+        <button type="button" id="btn-back-hunt" class="chip chip-icon">←</button>
+        <h1>Воспоминания</h1>
+        <span class="chip" id="album-count">0</span>
+      </header>
+      <div id="album-grid" class="album-grid"></div>
+      <p id="album-empty" class="album-empty">Пока пусто. Найди Симбу в камере и погладь его.</p>
+    </section>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

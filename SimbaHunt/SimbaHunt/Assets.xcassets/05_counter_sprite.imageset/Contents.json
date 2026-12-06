@@ -1,0 +1,13 @@
+{
+  "images": [
+    {
+      "filename": "05_counter_sprite.png",
+      "idiom": "universal",
+      "scale": "1x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}
