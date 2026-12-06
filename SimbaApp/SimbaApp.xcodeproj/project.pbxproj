@@ -1,0 +1,150 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		8D6EA30DFC85473BA08D3EB5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D22A27430864D28A1AE71F8 /* ContentView.swift */; };
+		67CF9F7AED2248BEBA6DDA88 /* LocalWWWServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8B00D0F40994CF2998DCCC9 /* LocalWWWServer.swift */; };
+		B21E3A6CE4C0414FAF1A4A0B /* SimbaAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA8D553171FD4DF09385A946 /* SimbaAppApp.swift */; };
+		A7C2E91F4B8D4E6A9F01C3D2 /* LocationBootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D4E5F60718293A4B5C6D7E /* LocationBootstrap.swift */; };
+		4F6A36DC3B274CD587A7C053 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 43B0C36140F643338CA89E9B /* Assets.xcassets */; };
+		9EB74F1BBCC04820ACE6342A /* www in Resources */ = {isa = PBXBuildFile; fileRef = B145E7B8CAEB4B5685670B80 /* www */; };
+		4CF0A50482614A8F8C59465B /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1EF885758A004EBAA93F0C80 /* WebKit.framework */; };
+		0AD42287F96B42AF8ED97173 /* Network.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ECCCAD33682948ABA60E7548 /* Network.framework */; };
+		E8F9A0B1C2D3E4F506172839 /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F0A1B2C3D4E5F60718293A4B /* CoreLocation.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		68C92707BA2D4A1BB57A1C28 /* SimbaApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SimbaApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0D22A27430864D28A1AE71F8 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B8B00D0F40994CF2998DCCC9 /* LocalWWWServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalWWWServer.swift; sourceTree = "<group>"; };
+		CA8D553171FD4DF09385A946 /* SimbaAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimbaAppApp.swift; sourceTree = "<group>"; };
+		C1D4E5F60718293A4B5C6D7E /* LocationBootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationBootstrap.swift; sourceTree = "<group>"; };
+		43B0C36140F643338CA89E9B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B145E7B8CAEB4B5685670B80 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; path = www; sourceTree = "<group>"; };
+		61F5E75AA4F1408B9B3883F2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1EF885758A004EBAA93F0C80 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		ECCCAD33682948ABA60E7548 /* Network.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Network.framework; path = System/Library/Frameworks/Network.framework; sourceTree = SDKROOT; };
+		F0A1B2C3D4E5F60718293A4B /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0FBB2CBE8A5D48C58C25D819 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647;
+			files = (
+				4CF0A50482614A8F8C59465B /* WebKit.framework in Frameworks */,
+				0AD42287F96B42AF8ED97173 /* Network.framework in Frameworks */,
+				E8F9A0B1C2D3E4F506172839 /* CoreLocation.framework in Frameworks */,
+			); runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D3B068AE2F3945488474A3CC = {isa = PBXGroup; children = (8F7AA009B95447858DE7619B /* SimbaApp */, 94B9CE98647A40369DB1D3E3 /* Products */, F4404BDB070C4EFCBA17F912 /* Frameworks */,); sourceTree = "<group>"; };
+		94B9CE98647A40369DB1D3E3 /* Products */ = {isa = PBXGroup; children = (68C92707BA2D4A1BB57A1C28 /* SimbaApp.app */,); name = Products; sourceTree = "<group>"; };
+		F4404BDB070C4EFCBA17F912 /* Frameworks */ = {isa = PBXGroup; children = (1EF885758A004EBAA93F0C80 /* WebKit.framework */, ECCCAD33682948ABA60E7548 /* Network.framework */, F0A1B2C3D4E5F60718293A4B /* CoreLocation.framework */,); name = Frameworks; sourceTree = "<group>"; };
+		8F7AA009B95447858DE7619B /* SimbaApp */ = {isa = PBXGroup; children = (
+				0D22A27430864D28A1AE71F8 /* ContentView.swift */,
+				B8B00D0F40994CF2998DCCC9 /* LocalWWWServer.swift */,
+				C1D4E5F60718293A4B5C6D7E /* LocationBootstrap.swift */,
+				CA8D553171FD4DF09385A946 /* SimbaAppApp.swift */,
+				B145E7B8CAEB4B5685670B80 /* www */,
+				43B0C36140F643338CA89E9B /* Assets.xcassets */,
+				61F5E75AA4F1408B9B3883F2 /* Info.plist */,
+			); path = SimbaApp; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8A4CAF64177D48AE92F4CC93 /* SimbaApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1D336294CDE4DDAA173C1E3 /* Build configuration list for PBXNativeTarget "SimbaApp" */;
+			buildPhases = (66D01BB9B544471E8A41C9F5 /* Sources */, 0FBB2CBE8A5D48C58C25D819 /* Frameworks */, 9C33A3328EF144CFA02E0E4C /* Resources */,);
+			buildRules = (); dependencies = (); name = SimbaApp; productName = SimbaApp;
+			productReference = 68C92707BA2D4A1BB57A1C28 /* SimbaApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8438277E19024878A9BF252B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1500; LastUpgradeCheck = 1500;};
+			buildConfigurationList = F62373F405844F5F8A83EBB3 /* Build configuration list for PBXProject "SimbaApp" */;
+			compatibilityVersion = "Xcode 14.0"; developmentRegion = ru; hasScannedForEncodings = 0;
+			knownRegions = (en, ru, Base,);
+			mainGroup = D3B068AE2F3945488474A3CC; productRefGroup = 94B9CE98647A40369DB1D3E3 /* Products */;
+			projectDirPath = ""; projectRoot = "";
+			targets = (8A4CAF64177D48AE92F4CC93 /* SimbaApp */,);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9C33A3328EF144CFA02E0E4C /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (4F6A36DC3B274CD587A7C053 /* Assets.xcassets in Resources */, 9EB74F1BBCC04820ACE6342A /* www in Resources */,); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		66D01BB9B544471E8A41C9F5 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+				8D6EA30DFC85473BA08D3EB5 /* ContentView.swift in Sources */,
+				67CF9F7AED2248BEBA6DDA88 /* LocalWWWServer.swift in Sources */,
+				A7C2E91F4B8D4E6A9F01C3D2 /* LocationBootstrap.swift in Sources */,
+				B21E3A6CE4C0414FAF1A4A0B /* SimbaAppApp.swift in Sources */,
+			); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		629759B4BF3F4792B319BE47 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0;
+				ONLY_ACTIVE_ARCH = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			}; name = Debug; };
+		744442DCFD91481997312DA6 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0;
+				SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES;
+			}; name = Release; };
+		A5DBBE34CE8C4E4D956BC42E /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SimbaApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.simba.memories.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			}; name = Debug; };
+		33724E45DBD64A5D9CC829B4 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SimbaApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.simba.memories.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			}; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F62373F405844F5F8A83EBB3 /* Build configuration list for PBXProject "SimbaApp" */ = {isa = XCConfigurationList; buildConfigurations = (629759B4BF3F4792B319BE47 /* Debug */, 744442DCFD91481997312DA6 /* Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A1D336294CDE4DDAA173C1E3 /* Build configuration list for PBXNativeTarget "SimbaApp" */ = {isa = XCConfigurationList; buildConfigurations = (A5DBBE34CE8C4E4D956BC42E /* Debug */, 33724E45DBD64A5D9CC829B4 /* Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = 8438277E19024878A9BF252B /* Project object */;
+}

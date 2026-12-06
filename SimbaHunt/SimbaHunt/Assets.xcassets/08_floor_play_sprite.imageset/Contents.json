@@ -1,0 +1,13 @@
+{
+  "images": [
+    {
+      "filename": "08_floor_play_sprite.png",
+      "idiom": "universal",
+      "scale": "1x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

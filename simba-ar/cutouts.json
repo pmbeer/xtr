@@ -1,0 +1,272 @@
+[
+  {
+    "id": "hello",
+    "index": 0,
+    "action": "idle",
+    "title": "Привет",
+    "sprite": "cutouts/00_hello.png",
+    "photo": "cutouts/00_hello.jpg",
+    "mood": "idle"
+  },
+  {
+    "id": "blanket",
+    "index": 1,
+    "action": "sit",
+    "title": "Сидит",
+    "sprite": "cutouts/01_blanket.png",
+    "photo": "cutouts/01_blanket.jpg",
+    "mood": "sit"
+  },
+  {
+    "id": "pandas",
+    "index": 2,
+    "action": "curious",
+    "title": "Любопытство",
+    "sprite": "cutouts/02_pandas.png",
+    "photo": "cutouts/02_pandas.jpg",
+    "mood": "curious"
+  },
+  {
+    "id": "tilt",
+    "index": 3,
+    "action": "curious",
+    "title": "Голова набок",
+    "sprite": "cutouts/03_tilt.png",
+    "photo": "cutouts/03_tilt.jpg",
+    "mood": "curious"
+  },
+  {
+    "id": "paw",
+    "index": 4,
+    "action": "play",
+    "title": "Дай лапу",
+    "sprite": "cutouts/04_paw.png",
+    "photo": "cutouts/04_paw.jpg",
+    "mood": "play"
+  },
+  {
+    "id": "counter",
+    "index": 5,
+    "action": "sit",
+    "title": "На тумбе",
+    "sprite": "cutouts/05_counter.png",
+    "photo": "cutouts/05_counter.jpg",
+    "mood": "sit"
+  },
+  {
+    "id": "belly",
+    "index": 6,
+    "action": "play",
+    "title": "Пузико",
+    "sprite": "cutouts/06_belly.png",
+    "photo": "cutouts/06_belly.jpg",
+    "mood": "play"
+  },
+  {
+    "id": "sleep",
+    "index": 7,
+    "action": "sleep",
+    "title": "Сон",
+    "sprite": "cutouts/07_sleep.png",
+    "photo": "cutouts/07_sleep.jpg",
+    "mood": "sleep"
+  },
+  {
+    "id": "floor",
+    "index": 8,
+    "action": "idle",
+    "title": "На полу",
+    "sprite": "cutouts/08_floor.png",
+    "photo": "cutouts/08_floor.jpg",
+    "mood": "idle"
+  },
+  {
+    "id": "desk",
+    "index": 9,
+    "action": "sit",
+    "title": "На столе",
+    "sprite": "cutouts/09_desk.png",
+    "photo": "cutouts/09_desk.jpg",
+    "mood": "sit"
+  },
+  {
+    "id": "beg",
+    "index": 10,
+    "action": "play",
+    "title": "Просит",
+    "sprite": "cutouts/10_beg.png",
+    "photo": "cutouts/10_beg.jpg",
+    "mood": "play"
+  },
+  {
+    "id": "snuggle",
+    "index": 11,
+    "action": "sleep",
+    "title": "Обнимашки",
+    "sprite": "cutouts/11_snuggle.png",
+    "photo": "cutouts/11_snuggle.jpg",
+    "mood": "sleep"
+  },
+  {
+    "id": "peek",
+    "index": 12,
+    "action": "curious",
+    "title": "Подглядывает",
+    "sprite": "cutouts/12_peek.png",
+    "photo": "cutouts/12_peek.jpg",
+    "mood": "curious"
+  },
+  {
+    "id": "fleece",
+    "index": 13,
+    "action": "sleep",
+    "title": "В плюше",
+    "sprite": "cutouts/13_fleece.png",
+    "photo": "cutouts/13_fleece.jpg",
+    "mood": "sleep"
+  },
+  {
+    "id": "hand",
+    "index": 14,
+    "action": "play",
+    "title": "К ладони",
+    "sprite": "cutouts/14_hand.png",
+    "photo": "cutouts/14_hand.jpg",
+    "mood": "play"
+  },
+  {
+    "id": "wood",
+    "index": 15,
+    "action": "sit",
+    "title": "На дереве",
+    "sprite": "cutouts/15_wood.png",
+    "photo": "cutouts/15_wood.jpg",
+    "mood": "sit"
+  },
+  {
+    "id": "wave",
+    "index": 16,
+    "action": "play",
+    "title": "Машет",
+    "sprite": "cutouts/16_wave.png",
+    "photo": "cutouts/16_wave.jpg",
+    "mood": "play"
+  },
+  {
+    "id": "stretch",
+    "index": 17,
+    "action": "stretch",
+    "title": "Тянется",
+    "sprite": "cutouts/17_stretch.png",
+    "photo": "cutouts/17_stretch.jpg",
+    "mood": "stretch"
+  },
+  {
+    "id": "closeup",
+    "index": 18,
+    "action": "idle",
+    "title": "Крупный план",
+    "sprite": "cutouts/18_closeup.png",
+    "photo": "cutouts/18_closeup.jpg",
+    "mood": "idle"
+  },
+  {
+    "id": "sofa",
+    "index": 19,
+    "action": "sit",
+    "title": "Диван",
+    "sprite": "cutouts/19_sofa.png",
+    "photo": "cutouts/19_sofa.jpg",
+    "mood": "sit"
+  },
+  {
+    "id": "window",
+    "index": 20,
+    "action": "curious",
+    "title": "У окна",
+    "sprite": "cutouts/20_window.png",
+    "photo": "cutouts/20_window.jpg",
+    "mood": "curious"
+  },
+  {
+    "id": "nap",
+    "index": 21,
+    "action": "sleep",
+    "title": "Дрёма",
+    "sprite": "cutouts/21_nap.png",
+    "photo": "cutouts/21_nap.jpg",
+    "mood": "sleep"
+  },
+  {
+    "id": "reach",
+    "index": 22,
+    "action": "play",
+    "title": "Тянется лапой",
+    "sprite": "cutouts/22_reach.png",
+    "photo": "cutouts/22_reach.jpg",
+    "mood": "play"
+  },
+  {
+    "id": "cozy",
+    "index": 23,
+    "action": "idle",
+    "title": "Уют",
+    "sprite": "cutouts/23_cozy.png",
+    "photo": "cutouts/23_cozy.jpg",
+    "mood": "idle"
+  },
+  {
+    "id": "playful",
+    "index": 24,
+    "action": "play",
+    "title": "Шалит",
+    "sprite": "cutouts/24_playful.png",
+    "photo": "cutouts/24_playful.jpg",
+    "mood": "play"
+  },
+  {
+    "id": "king",
+    "index": 25,
+    "action": "sit",
+    "title": "Царь",
+    "sprite": "cutouts/25_king.png",
+    "photo": "cutouts/25_king.jpg",
+    "mood": "sit"
+  },
+  {
+    "id": "soft",
+    "index": 26,
+    "action": "sit",
+    "title": "Мягкий",
+    "sprite": "cutouts/26_soft.png",
+    "photo": "cutouts/26_soft.jpg",
+    "mood": "sit"
+  },
+  {
+    "id": "wonder",
+    "index": 27,
+    "action": "curious",
+    "title": "Удивление",
+    "sprite": "cutouts/27_wonder.png",
+    "photo": "cutouts/27_wonder.jpg",
+    "mood": "curious"
+  },
+  {
+    "id": "home",
+    "index": 28,
+    "action": "idle",
+    "title": "Дома",
+    "sprite": "cutouts/28_home.png",
+    "photo": "cutouts/28_home.jpg",
+    "mood": "idle"
+  },
+  {
+    "id": "friend",
+    "index": 29,
+    "action": "idle",
+    "title": "Друг",
+    "sprite": "cutouts/29_friend.png",
+    "photo": "cutouts/29_friend.jpg",
+    "mood": "idle"
+  }
+]

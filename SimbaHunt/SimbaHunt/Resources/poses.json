@@ -1,0 +1,302 @@
+[
+  {
+    "id": "hello",
+    "index": 0,
+    "sprite": "poses/00_hello.png",
+    "photo": "poses/00_hello.jpg",
+    "title": "Привет!",
+    "caption": "Симба машет лапкой и смотрит прямо на тебя",
+    "mood": "curious",
+    "assetName": "00_hello"
+  },
+  {
+    "id": "blanket",
+    "index": 1,
+    "sprite": "poses/01_blanket.png",
+    "photo": "poses/01_blanket.jpg",
+    "title": "В одеялке",
+    "caption": "Маленький рыжий комочек под пледом",
+    "mood": "idle",
+    "assetName": "01_blanket"
+  },
+  {
+    "id": "pandas",
+    "index": 2,
+    "sprite": "poses/02_pandas.png",
+    "photo": "poses/02_pandas.jpg",
+    "title": "Панды и пончики",
+    "caption": "Устроился в любимых штанах с пандами",
+    "mood": "idle",
+    "assetName": "02_pandas"
+  },
+  {
+    "id": "tilt",
+    "index": 3,
+    "sprite": "poses/03_tilt.png",
+    "photo": "poses/03_tilt.jpg",
+    "title": "Голова набок",
+    "caption": "Любопытный взгляд у батареи",
+    "mood": "curious",
+    "assetName": "03_tilt"
+  },
+  {
+    "id": "paw",
+    "index": 4,
+    "sprite": "poses/04_paw.png",
+    "photo": "poses/04_paw.jpg",
+    "title": "Дай лапу",
+    "caption": "Тянется лапкой навстречу",
+    "mood": "play",
+    "assetName": "04_paw"
+  },
+  {
+    "id": "counter",
+    "index": 5,
+    "sprite": "poses/05_counter.png",
+    "photo": "poses/05_counter.jpg",
+    "title": "На тумбочке",
+    "caption": "Царь кухни на белой тумбе",
+    "mood": "idle",
+    "assetName": "05_counter"
+  },
+  {
+    "id": "belly",
+    "index": 6,
+    "sprite": "poses/06_belly.png",
+    "photo": "poses/06_belly.jpg",
+    "title": "Пузико",
+    "caption": "Валяется на спинке и ждёт щекотки",
+    "mood": "play",
+    "assetName": "06_belly"
+  },
+  {
+    "id": "sleep_pink",
+    "index": 7,
+    "sprite": "poses/07_sleep_pink.png",
+    "photo": "poses/07_sleep_pink.jpg",
+    "title": "Сладкий сон",
+    "caption": "Спит на розовом покрывале",
+    "mood": "sleep",
+    "assetName": "07_sleep_pink"
+  },
+  {
+    "id": "floor_play",
+    "index": 8,
+    "sprite": "poses/08_floor_play.png",
+    "photo": "poses/08_floor_play.jpg",
+    "title": "Игра на полу",
+    "caption": "Лежит на плитке и следит за тобой",
+    "mood": "idle",
+    "assetName": "08_floor_play"
+  },
+  {
+    "id": "desk",
+    "index": 9,
+    "sprite": "poses/09_desk.png",
+    "photo": "poses/09_desk.jpg",
+    "title": "На столе",
+    "caption": "Спокойно наблюдает с тёмной мебели",
+    "mood": "idle",
+    "assetName": "09_desk"
+  },
+  {
+    "id": "beg",
+    "index": 10,
+    "sprite": "poses/10_beg.png",
+    "photo": "poses/10_beg.jpg",
+    "title": "Хочу!",
+    "caption": "Встал на задние лапки у шкафа",
+    "mood": "play",
+    "assetName": "10_beg"
+  },
+  {
+    "id": "snuggle",
+    "index": 11,
+    "sprite": "poses/11_snuggle.png",
+    "photo": "poses/11_snuggle.jpg",
+    "title": "Обнимашки",
+    "caption": "Устроился на голове — лучшая подушка",
+    "mood": "sleep",
+    "assetName": "11_snuggle"
+  },
+  {
+    "id": "peek",
+    "index": 12,
+    "sprite": "poses/12_peek.png",
+    "photo": "poses/12_peek.jpg",
+    "title": "Подглядывает",
+    "caption": "Выглядывает из-под розового пледа",
+    "mood": "curious",
+    "assetName": "12_peek"
+  },
+  {
+    "id": "fleece",
+    "index": 13,
+    "sprite": "poses/13_fleece.png",
+    "photo": "poses/13_fleece.jpg",
+    "title": "В плюше",
+    "caption": "Утонул в мягком одеяле",
+    "mood": "sleep",
+    "assetName": "13_fleece"
+  },
+  {
+    "id": "hand",
+    "index": 14,
+    "sprite": "poses/14_hand.png",
+    "photo": "poses/14_hand.jpg",
+    "title": "Первые ласки",
+    "caption": "Кроха тянется к руке",
+    "mood": "idle",
+    "assetName": "14_hand"
+  },
+  {
+    "id": "wood",
+    "index": 15,
+    "sprite": "poses/15_wood.png",
+    "photo": "poses/15_wood.jpg",
+    "title": "На полу",
+    "caption": "Сидит на тёплом деревянном полу",
+    "mood": "idle",
+    "assetName": "15_wood"
+  },
+  {
+    "id": "wave",
+    "index": 16,
+    "sprite": "poses/16_wave.png",
+    "photo": "poses/16_wave.jpg",
+    "title": "Они сказали…",
+    "caption": "THEY SAID I COULD BE ANYTHING",
+    "mood": "play",
+    "assetName": "16_wave"
+  },
+  {
+    "id": "stretch",
+    "index": 17,
+    "sprite": "poses/17_stretch.png",
+    "photo": "poses/17_stretch.jpg",
+    "title": "Растяжка",
+    "caption": "Вытянулся во весь рост",
+    "mood": "play",
+    "assetName": "17_stretch"
+  },
+  {
+    "id": "closeup",
+    "index": 18,
+    "sprite": "poses/18_closeup.png",
+    "photo": "poses/18_closeup.jpg",
+    "title": "Крупный план",
+    "caption": "Складные ушки крупным планом",
+    "mood": "idle",
+    "assetName": "18_closeup"
+  },
+  {
+    "id": "sofa",
+    "index": 19,
+    "sprite": "poses/19_sofa.png",
+    "photo": "poses/19_sofa.jpg",
+    "title": "На диване",
+    "caption": "Круглое личико в кадре",
+    "mood": "idle",
+    "assetName": "19_sofa"
+  },
+  {
+    "id": "window",
+    "index": 20,
+    "sprite": "poses/20_window.png",
+    "photo": "poses/20_window.jpg",
+    "title": "У окна",
+    "caption": "Смотрит в камеру с любопытством",
+    "mood": "curious",
+    "assetName": "20_window"
+  },
+  {
+    "id": "nap",
+    "index": 21,
+    "sprite": "poses/21_nap.png",
+    "photo": "poses/21_nap.jpg",
+    "title": "Дрёма",
+    "caption": "Полуприкрытые глазки",
+    "mood": "sleep",
+    "assetName": "21_nap"
+  },
+  {
+    "id": "reach",
+    "index": 22,
+    "sprite": "poses/22_reach.png",
+    "photo": "poses/22_reach.jpg",
+    "title": "Тянется",
+    "caption": "Лапки вверх — лови момент",
+    "mood": "play",
+    "assetName": "22_reach"
+  },
+  {
+    "id": "cozy",
+    "index": 23,
+    "sprite": "poses/23_cozy.png",
+    "photo": "poses/23_cozy.jpg",
+    "title": "Уют",
+    "caption": "Домашний рыжий комочек",
+    "mood": "idle",
+    "assetName": "23_cozy"
+  },
+  {
+    "id": "playful",
+    "index": 24,
+    "sprite": "poses/24_playful.png",
+    "photo": "poses/24_playful.jpg",
+    "title": "Шалун",
+    "caption": "Игривый настрой",
+    "mood": "play",
+    "assetName": "24_playful"
+  },
+  {
+    "id": "king",
+    "index": 25,
+    "sprite": "poses/25_king.png",
+    "photo": "poses/25_king.jpg",
+    "title": "Маленький король",
+    "caption": "Симба на своём месте",
+    "mood": "idle",
+    "assetName": "25_king"
+  },
+  {
+    "id": "soft",
+    "index": 26,
+    "sprite": "poses/26_soft.png",
+    "photo": "poses/26_soft.jpg",
+    "title": "Мягкость",
+    "caption": "Самый нежный кадр",
+    "mood": "idle",
+    "assetName": "26_soft"
+  },
+  {
+    "id": "wonder",
+    "index": 27,
+    "sprite": "poses/27_wonder.png",
+    "photo": "poses/27_wonder.jpg",
+    "title": "Удивление",
+    "caption": "Круглые глаза — весь мир в них",
+    "mood": "curious",
+    "assetName": "27_wonder"
+  },
+  {
+    "id": "home",
+    "index": 28,
+    "sprite": "poses/28_home.png",
+    "photo": "poses/28_home.jpg",
+    "title": "Дома",
+    "caption": "Просто дома, просто счастлив",
+    "mood": "idle",
+    "assetName": "28_home"
+  },
+  {
+    "id": "friend",
+    "index": 29,
+    "sprite": "poses/29_friend.png",
+    "photo": "poses/29_friend.jpg",
+    "title": "Друг",
+    "caption": "Всегда рядом",
+    "mood": "idle",
+    "assetName": "29_friend"
+  }
+]

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Симба" />
+  <meta name="theme-color" content="#1a120c" />
+  <title>Симба</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <section id="screen-boot" class="screen screen-boot">
+      <img id="boot-hero" class="boot-hero" alt="" />
+      <div class="boot-panel">
+        <p class="brand">Симба</p>
+        <h1>Он рядом.<br />Найди его в городе.</h1>
+        <p class="lede">Карта следует за тобой. Иди пешком к меткам — там живой Симба. Напиши ему, что делать.</p>
+        <button type="button" id="btn-enable" class="btn-primary">Включить геолокацию</button>
+        <p class="hint" id="boot-hint">Нужны: геолокация, компас, датчик движения</p>
+      </div>
+    </section>
+
+    <section id="screen-map" class="screen screen-map hidden">
+      <div id="map" class="map"></div>
+      <header class="map-hud">
+        <div class="pill" id="walk-pill">0 м сегодня</div>
+        <div class="pill pill-brand">Симба</div>
+        <button type="button" class="pill pill-btn" id="btn-album">♡ <span id="album-count">0</span></button>
+      </header>
+      <div class="compass" id="compass">
+        <div class="compass-needle" id="compass-needle"></div>
+        <span>С</span>
+      </div>
+      <div id="nearby-sheet" class="nearby-sheet">
+        <div class="nearby-title">Рядом с тобой</div>
+        <div id="nearby-list" class="nearby-list"></div>
+      </div>
+      <button type="button" class="fab-locate" id="btn-locate" aria-label="Центр">◎</button>
+      <div id="map-toast" class="toast hidden"></div>
+    </section>
+
+    <section id="screen-encounter" class="screen screen-encounter hidden">
+      <video id="camera" playsinline autoplay muted></video>
+      <canvas id="fx"></canvas>
+      <div id="world" class="world"></div>
+      <header class="enc-hud">
+        <button type="button" class="chip" id="btn-leave">← Карта</button>
+        <div class="status-pill" id="enc-status">Симба смотрит на тебя</div>
+      </header>
+      <div id="action-bubble" class="action-bubble hidden"></div>
+      <div class="quick-row" id="quick-row">
+        <button type="button" data-cmd="иди ко мне">Ко мне</button>
+        <button type="button" data-cmd="сиди">Сиди</button>
+        <button type="button" data-cmd="играй">Играй</button>
+        <button type="button" data-cmd="спи">Спи</button>
+        <button type="button" data-cmd="прыгай">Прыгай</button>
+        <button type="button" data-cmd="помаши лапой">Лапка</button>
+      </div>
+      <div class="chat-dock">
+        <div id="chat-log" class="chat-log"></div>
+        <form id="chat-form" class="chat-form" autocomplete="off">
+          <input id="chat-input" type="text" enterkeyhint="send" maxlength="140" placeholder="Скажи Симбе, что сделать…" />
+          <button type="submit" class="btn-send">➤</button>
+        </form>
+        <button type="button" id="btn-keep" class="btn-keep">Сохранить момент</button>
+      </div>
+    </section>
+
+    <section id="screen-album" class="screen screen-album hidden">
+      <header class="album-header">
+        <button type="button" class="chip chip-icon" id="btn-album-back">←</button>
+        <h1>Моменты</h1>
+        <span class="chip" id="album-count-2">0</span>
+      </header>
+      <div id="album-grid" class="album-grid"></div>
+      <p id="album-empty" class="album-empty">Пока пусто. Найди Симбу на карте и сохрани момент.</p>
+    </section>
+  </div>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.DS_Store
+**/xcuserdata/
+**/*.xcuserstate
+DerivedData/
+
+# Never nest IPA builds inside the web/app bundle
+simba-ar/download/*.ipa
+SimbaApp/SimbaApp/www/download/
+SimbaApp/build/
+SimbaApp/dist/
