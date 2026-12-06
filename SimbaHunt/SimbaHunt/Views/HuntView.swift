@@ -6,20 +6,24 @@ struct HuntView: View {
     var onClose: () -> Void
     var onAlbum: () -> Void
 
-    @State private var status = "Ищем Симбу…"
+    @State private var status = "Наведи камеру на пол…"
     @State private var toast: String?
+    @State private var radarAngles: [Double] = []
     @State private var callToken = 0
     @State private var playToken = 0
     @State private var pending: SimbaPose?
     @State private var showCatch = false
+    @State private var removeID: String?
 
     var body: some View {
         ZStack {
             ARHuntContainer(
                 statusText: $status,
                 toast: $toast,
+                radarAngles: $radarAngles,
                 callToken: callToken,
-                playToken: playToken
+                playToken: playToken,
+                removeID: $removeID
             ) { pose in
                 pending = pose
                 withAnimation(.spring(response: 0.4, dampingFraction: 0.86)) {
@@ -39,16 +43,16 @@ struct HuntView: View {
                     }
                     .foregroundStyle(SimbaTheme.cream)
 
-                    Spacer()
+                    Spacer(minLength: 8)
 
                     Text(status)
                         .font(.system(size: 13, weight: .semibold, design: .rounded))
                         .foregroundStyle(SimbaTheme.cream)
-                        .shadow(radius: 4)
+                        .shadow(color: .black.opacity(0.5), radius: 4)
                         .multilineTextAlignment(.center)
-                        .frame(maxWidth: 200)
+                        .frame(maxWidth: 210)
 
-                    Spacer()
+                    Spacer(minLength: 8)
 
                     Button(action: onClose) {
                         Image(systemName: "xmark")
@@ -61,8 +65,6 @@ struct HuntView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
 
-                Spacer()
-
                 if let toast {
                     Text(toast)
                         .font(.system(size: 14, weight: .semibold, design: .rounded))
@@ -70,6 +72,7 @@ struct HuntView: View {
                         .padding(.vertical, 10)
                         .background(.black.opacity(0.55), in: Capsule())
                         .foregroundStyle(SimbaTheme.cream)
+                        .padding(.top, 10)
                         .transition(.move(edge: .top).combined(with: .opacity))
                         .onAppear {
                             DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
@@ -80,24 +83,28 @@ struct HuntView: View {
 
                 Spacer()
 
-                HStack(spacing: 12) {
-                    Button("Позвать") {
-                        callToken += 1
-                    }
-                    .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .foregroundStyle(SimbaTheme.cream)
-                    .padding(.horizontal, 22)
-                    .padding(.vertical, 14)
-                    .background(.ultraThinMaterial, in: Capsule())
+                HStack(alignment: .bottom) {
+                    Spacer()
+                    RadarView(angles: radarAngles)
+                        .padding(.trailing, 16)
+                        .padding(.bottom, 8)
+                }
 
-                    Button("Играть") {
-                        playToken += 1
-                    }
-                    .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .foregroundStyle(SimbaTheme.ink)
-                    .padding(.horizontal, 28)
-                    .padding(.vertical, 14)
-                    .background(SimbaTheme.brandGradient, in: Capsule())
+                HStack(spacing: 12) {
+                    Button("Позвать") { callToken += 1 }
+                        .font(.system(size: 15, weight: .semibold, design: .rounded))
+                        .foregroundStyle(SimbaTheme.cream)
+                        .padding(.horizontal, 22)
+                        .padding(.vertical, 14)
+                        .background(.ultraThinMaterial, in: Capsule())
+
+                    Button("Играть") { playToken += 1 }
+                        .font(.system(size: 15, weight: .semibold, design: .rounded))
+                        .foregroundStyle(SimbaTheme.ink)
+                        .padding(.horizontal, 28)
+                        .padding(.vertical, 14)
+                        .background(SimbaTheme.brandGradient, in: Capsule())
+                        .shadow(color: SimbaTheme.gingerDeep.opacity(0.35), radius: 10, y: 4)
                 }
                 .padding(.bottom, 24)
             }
@@ -107,6 +114,7 @@ struct HuntView: View {
                     pose: pending,
                     onKeep: {
                         album.catchPose(pending.id)
+                        removeID = pending.id
                         toast = "Воспоминание «\(pending.title)» сохранено"
                         withAnimation { showCatch = false }
                     },
