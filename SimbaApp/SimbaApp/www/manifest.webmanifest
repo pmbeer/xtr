@@ -1,7 +1,7 @@
 {
   "name": "Симба",
   "short_name": "Симба",
-  "description": "Найди живого Симбу через камеру — воспоминания как охота",
+  "description": "Карта, геолокация и живой Симба рядом с тобой в городе",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

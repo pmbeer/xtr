@@ -1,21 +1,13 @@
-# SimbaApp — IPA для iPhone
+# Симба (iPhone)
 
-Нативное iOS-приложение **Симба** (`.ipa`) для установки через **iMazing** / Sideloadly.
+Нативное приложение: карта + геолокация + компас/акселерометр + встреча с Симбой в камере.
 
-Внутри: охота за Симбой через камеру (живой кот, радар, альбом).
+Контент берётся из `simba-ar/` (workflow копирует в `SimbaApp/www` перед сборкой).
 
-## Скачать IPA
-
-После зелёного CI: GitHub Actions → workflow **Build Simba iPhone IPA** → artifact **Simba-iPhone-IPA** → `Simba.ipa`.
-
-## Установка
-
-См. [INSTALL-IMAZING.md](./INSTALL-IMAZING.md).
-
-## Локальная сборка (Mac)
+## Сборка IPA
 
 ```bash
-cd SimbaApp
 ./Scripts/build-ipa.sh
-# → dist/Simba.ipa
 ```
+
+Артефакт: `dist/Simba.ipa` — подпиши Sideloadly, поставь через iMazing.

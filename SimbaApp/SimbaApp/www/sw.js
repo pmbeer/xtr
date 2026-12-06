@@ -1,5 +1,14 @@
-const CACHE = "simba-go-v2";
-const PRECACHE = ["./", "./index.html", "./css/styles.css", "./js/app.js", "./cutouts.json", "./manifest.webmanifest"];
+const CACHE = "simba-map-v3";
+const PRECACHE = [
+  "./",
+  "./index.html",
+  "./css/styles.css",
+  "./js/app.js",
+  "./cutouts.json",
+  "./manifest.webmanifest",
+  "./vendor/leaflet/leaflet.js",
+  "./vendor/leaflet/leaflet.css",
+];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
 });

@@ -23,9 +23,13 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Камера нужна, чтобы Симба появился в твоём мире.</string>
+	<string>Камера нужна, чтобы Симба появился рядом с тобой на улице.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Геолокация нужна, чтобы показывать Симбу рядом с тобой на карте и вести к встречам.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Геолокация нужна, чтобы карта и встречи с Симбой следовали за тобой во время прогулки.</string>
 	<key>NSMotionUsageDescription</key>
-	<string>Датчики движения помогают Симбе держаться в пространстве вокруг тебя.</string>
+	<string>Компас и акселерометр помогают ориентировать карту и понимать, как ты идёшь.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
