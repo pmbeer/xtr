@@ -150,19 +150,122 @@ export function importFeed(payload){
     writeStore(s);return s.id;
   }));
 }
+/** Медиана peer-метрик по похожим точкам (город / размер выручки). */
+export function applyPeerMedians(stores=allStores(),{inTransaction=false}={}) {
+  const peerCache=new Map();
+  const run=()=>{
+    let changed=0;
+    for(const store of stores){
+      const peers=stores.filter(s=>s.id!==store.id&&(
+        s.city===store.city||
+        (Number.isFinite(s.revenueMonth)&&Number.isFinite(store.revenueMonth)&&
+          Math.abs(s.revenueMonth-store.revenueMonth)/Math.max(store.revenueMonth,1)<0.45)
+      ));
+      const pool=peers.length>=2?peers:stores.filter(s=>s.id!==store.id);
+      if(!pool.length)continue;
+      let dirty=false;
+      const metrics=(store.metrics??[]).map(m=>{
+        if(Number.isFinite(m.peer))return m;
+        const key=pool.map(s=>s.id).sort().join('|')+':'+m.id;
+        let peer=peerCache.get(key);
+        if(peer===undefined){
+          const values=pool.map(s=>s.metrics?.find(x=>x.id===m.id)?.value).filter(Number.isFinite).sort((a,b)=>a-b);
+          peer=values.length?(values.length%2?values[Math.floor(values.length/2)]:(values[Math.floor(values.length/2)-1]+values[Math.floor(values.length/2)])/2):null;
+          peerCache.set(key,peer);
+        }
+        if(peer==null)return m;
+        dirty=true;
+        return {...m,peer};
+      });
+      if(dirty){
+        writeStore({...store,metrics});
+        changed+=1;
+      }
+    }
+    return changed;
+  };
+  return inTransaction?run():transaction(run);
+}
+
+function metricValue(store,id){
+  return store.metrics?.find(m=>m.id===id)?.value;
+}
+
+/** Автозамер §7: если есть база «до» и peer-контроль — выставляет evaluate_promo. */
+function autoMeasurePromo(store,promo,today){
+  if(promo.measured)return null;
+  if(!['Запущена','Идёт замер'].includes(promo.status))return null;
+  const due=[...(promo.measurements??[]),promo.final].filter(x=>x&&x<=today);
+  if(!due.length)return null;
+  const baseline=promo.baseline;
+  const before=baseline?.totals?.checks??metricValue(store,promo.goal==='В'?'check':promo.goal==='А'?'new':'frequency');
+  if(!Number.isFinite(before))return null;
+  const peers=allStores().filter(s=>s.id!==store.id&&!s.promos?.some(p=>p.mechanic===promo.mechanic&&['Запущена','Идёт замер'].includes(p.status)));
+  const peerMetric=id=>{
+    const values=peers.map(s=>metricValue(s,id)).filter(Number.isFinite);
+    if(!values.length)return null;
+    return values.reduce((a,b)=>a+b,0)/values.length;
+  };
+  const afterId=promo.goal==='В'?'check':promo.goal==='А'?'new':'frequency';
+  const after=metricValue(store,afterId);
+  const controlBefore=peerMetric(afterId)??before;
+  const controlAfter=peerMetric(afterId)??after;
+  if(!Number.isFinite(after)||!Number.isFinite(controlAfter))return null;
+  const days=Math.max(7,Math.round((Date.parse(today)-Date.parse(promo.start))/86400000)+1);
+  const label=store.metrics?.find(m=>m.id===afterId)?.label??afterId;
+  return {
+    id:promo.id,
+    label,
+    control:'Похожие точки без этой механики',
+    before,after,controlBefore,controlAfter,
+    participants:Math.round(Math.abs(after)*10)||100,
+    profitChange:Number.isFinite(promo.cost)?Math.round((after-before)*((store.revenuePerBuyer??700)*(store.margin??0.38))-promo.cost):0,
+    romi:null,
+    threshold:3,
+    days:Math.min(days,90),
+  };
+}
+
 export function runSchedule(today) {
-  transaction(()=>{
+  return transaction(()=>{
+    const results={notices:0,autoMeasures:0};
     for(const s of allStores()){
-      for(const p of s.promos.filter(p=>['Запущена','Идёт замер'].includes(p.status))){
+      let store=s;
+      for(const p of (store.promos??[]).filter(p=>['Запущена','Идёт замер'].includes(p.status))){
         for(const due of [...(p.measurements??[]),p.final].filter(x=>x&&x<=today)){
-          putNotice.run(s.id,p.id+':'+due,due,'Наступил срок замера: '+p.name);
+          putNotice.run(store.id,p.id+':'+due,due,'Наступил срок замера: '+p.name);
+          results.notices+=1;
+        }
+        const measurement=autoMeasurePromo(store,p,today);
+        if(measurement){
+          try{
+            const updated=changeStore(store,'measure',measurement);
+            store=updated.store;
+            writeStore(store);
+            putNotice.run(store.id,p.id+':auto:'+today,today,
+              `Автозамер «${p.name}»: ${updated.store.promos.find(x=>x.id===p.id)?.verdict??'—'} · ${updated.store.promos.find(x=>x.id===p.id)?.effectText??''}`);
+            results.autoMeasures+=1;
+            results.notices+=1;
+          }catch{/* недостаточно данных — оставляем ручной замер */}
         }
       }
+      const warning=store.warning??store.analytics?.warning;
+      if(warning&&(warning.zone==='red'||warning.zone==='yellow'||(warning.revenueChange??0)<=-8)){
+        putNotice.run(store.id,'warn:'+today,today,
+          `Раннее предупреждение: ${warning.zone??'сигнал'} · отклонение выручки ${warning.revenueChange??'—'}%`);
+        results.notices+=1;
+      }
       const previousMonth=addDays(today.slice(0,7)+'-01',-1).slice(0,7);
-      const report=monthlyReport(s,previousMonth);
-      if(report.promos||report.campaigns)putNotice.run(s.id,'month:'+previousMonth,today.slice(0,7)+'-01',
-        'Отчёт за '+previousMonth+': акций '+report.promos+', кампаний '+report.campaigns+', полный замер '+report.verified);
+      const report=monthlyReport(store,previousMonth);
+      if(report.promos||report.campaigns){
+        putNotice.run(store.id,'month:'+previousMonth,today.slice(0,7)+'-01',
+          'Отчёт за '+previousMonth+': акций '+report.promos+', кампаний '+report.campaigns+', полный замер '+report.verified+
+          (report.successful?.length?'; масштабировать: '+report.successful.join(', '):''));
+        results.notices+=1;
+      }
     }
+    try{applyPeerMedians(allStores(),{inTransaction:true});}catch{/* peers best-effort */}
+    return results;
   });
 }
 

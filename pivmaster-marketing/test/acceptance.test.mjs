@@ -91,6 +91,7 @@ test('Каталог инструментов §11 содержит обязат
     'get_promo_journal', 'create_promo', 'update_promo_status', 'evaluate_promo',
     'calc_romi', 'draft_push_request', 'find_vk_groups', 'find_bloggers',
     'get_video_ideas', 'create_promo_code', 'track_promo_code',
+    'compare_channels', 'get_budget_mix', 'get_monthly_report', 'diagnose',
   ]) assert.ok(names.has(required), required);
 });
 

@@ -59,6 +59,14 @@ test('Сервер ограничивает доступ, сохраняет ж�
   assert.equal((await request('api/stores/one/change',partner,command)).status,400);
   const chat=await (await request('api/stores/one/chat',partner,{question:'Какая выручка?'})).json();
   assert.match(chat.reply.body,/28 000/);
+  assert.equal(chat.reply.grounded,true);
+  assert.ok(Array.isArray(chat.reply.toolsUsed));
+  const clusterProfile=await (await request('api/stores',cluster)).json();
+  assert.equal(clusterProfile.capabilities.cluster,true);
+  const clusterView=await (await request('api/cluster',cluster)).json();
+  assert.equal(clusterView.stores.length,2);
+  const toolsRead=await request('api/tools',cluster,{tool:'get_store_metrics',storeId:'one',args:{}});
+  assert.equal(toolsRead.status,200);
   const campaign={name:'Листовки',channel:'Офлайн',tag:'LIST-001',start:'2026-11-10',end:'2026-11-25',work:100};
   assert.equal((await request('api/stores/one/change',partner,{action:'campaign',input:campaign})).status,200);
   ingest([{...store,asOf:'2026-12-20',attribution:[{tag:'LIST-001',buyers:25,returns:5,rev30:1000}]}]);

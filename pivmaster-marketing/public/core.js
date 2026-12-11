@@ -356,3 +356,108 @@ export function monthlyReport(store,month) {
     successful:promos.filter(p=>p.verdict==='Работает — масштабировать').map(p=>p.name),
     due:store.promos.filter(p=>p.status===statuses[1]||p.status===statuses[2]).flatMap(p=>[...(p.measurements??[]),p.final].filter(d=>d&&d<=store.asOf&&d.startsWith(month)).map(day=>({name:p.name,day})))};
 }
+
+/** Сводка каналов привлечения по CPA и ROMI 30 (§8). */
+export function compareChannels(store) {
+  const rows=(store.campaigns??[]).map(c=>{
+    const r=calcRomi(c);
+    return {
+      id:c.id,name:c.name,channel:c.channel,tag:c.tag,
+      cost:r.cost,cpa:r.cpa,retention:r.retention,
+      romi30:r[30]?.value??null,buyers:c.buyers??null,
+    };
+  });
+  const byChannel={};
+  for(const row of rows){
+    const key=row.channel||'Прочее';
+    byChannel[key]??={channel:key,campaigns:0,cost:0,buyers:0,returns:0,romiSamples:[]};
+    const bucket=byChannel[key];
+    bucket.campaigns+=1;
+    bucket.cost+=row.cost||0;
+    bucket.buyers+=row.buyers||0;
+    if(Number.isFinite(row.retention)&&Number.isFinite(row.buyers))bucket.returns+=row.buyers*row.retention/100;
+    if(Number.isFinite(row.romi30))bucket.romiSamples.push(row.romi30);
+  }
+  const channels=Object.values(byChannel).map(b=>({
+    channel:b.channel,
+    campaigns:b.campaigns,
+    cost:b.cost,
+    buyers:b.buyers||null,
+    cpa:b.buyers>0?b.cost/b.buyers:null,
+    retention30:b.buyers>0?100*b.returns/b.buyers:null,
+    avgRomi30:b.romiSamples.length?b.romiSamples.reduce((s,v)=>s+v,0)/b.romiSamples.length:null,
+  })).sort((a,b)=>(a.cpa??Infinity)-(b.cpa??Infinity));
+  return {
+    channels,
+    bestCpa:channels.find(c=>c.cpa!=null)??null,
+    document:'§ 8 · Сравнение каналов привлечения',
+  };
+}
+
+/** Бюджет 40/30/20/10 (§8). */
+export function budgetMix(store) {
+  const plan=Number.isFinite(store.revenueMonth)&&Number.isFinite(store.budgetRate)
+    ?store.revenueMonth*store.budgetRate:null;
+  const buckets={
+    acquisition:{label:'Привлечение (40%)',share:0.4,spent:0},
+    retention:{label:'Удержание (30%)',share:0.3,spent:0},
+    check:{label:'Средний чек (20%)',share:0.2,spent:0},
+    test:{label:'Тесты (10%)',share:0.1,spent:0},
+  };
+  for(const p of store.promos??[]){
+    const key=p.goal==='А'?'acquisition':p.goal==='Б'?'retention':p.goal==='В'?'check':'test';
+    buckets[key].spent+=Number(p.cost)||0;
+  }
+  for(const c of store.campaigns??[]){
+    const cost=['materials','work','product','other'].reduce((s,k)=>s+(Number(c[k])||0),0);
+    const key=c.channel==='Пуш'||c.existing?'retention'
+      :['ВКонтакте','Telegram','Дзен','Rutube'].includes(c.channel)?'acquisition':'test';
+    buckets[key].spent+=cost;
+  }
+  const spent=Object.values(buckets).reduce((s,b)=>s+b.spent,0);
+  return {
+    plan,spent,rate:store.budgetRate??null,revenueMonth:store.revenueMonth??null,
+    overPlan:plan!=null?spent>plan:null,
+    overHardCap:plan!=null&&store.revenueMonth?spent>store.revenueMonth*0.025:null,
+    buckets:Object.entries(buckets).map(([id,b])=>({
+      id,label:b.label,share:b.share,
+      plan:plan!=null?plan*b.share:null,
+      spent:b.spent,
+      gap:plan!=null?plan*b.share-b.spent:null,
+    })),
+    document:'§ 8 · Бюджет 40/30/20/10',
+  };
+}
+
+/** Расширенный месячный отчёт с нарративом для партнёра/УК. */
+export function monthlyReportRich(store,month) {
+  const ym=month||store.asOf?.slice(0,7);
+  const base=monthlyReport(store,ym);
+  const promos=(store.promos??[]).filter(p=>(p.start||'').startsWith(ym)||(p.end||'').startsWith(ym));
+  const campaigns=(store.campaigns??[]).filter(c=>(c.start||'').startsWith(ym)||(c.end||'').startsWith(ym));
+  const successful=promos.filter(p=>/масштабировать/i.test(p.verdict||''));
+  const failed=promos.filter(p=>/снять|не работает/i.test(p.verdict||''));
+  const measuring=promos.filter(p=>p.status==='Идёт замер');
+  const romiRows=campaigns.map(c=>({name:c.name,channel:c.channel,...calcRomi(c)}));
+  const totalCost=romiRows.reduce((s,r)=>s+(r.cost||0),0);
+  const totalProfit=romiRows.reduce((s,r)=>s+(r[30]?.profit||0),0);
+  const narrative=[
+    `Месяц ${ym}: акций ${promos.length}, рекламных кампаний ${campaigns.length}.`,
+    successful.length?`Масштабировать: ${successful.map(p=>p.name).join(', ')}.`:'Пока нет акций со вердиктом «масштабировать».',
+    failed.length?`Снять или пересмотреть: ${failed.map(p=>p.name).join(', ')}.`:null,
+    measuring.length?`Идёт замер: ${measuring.map(p=>p.name).join(', ')}.`:null,
+    romiRows.length
+      ?`ROMI рекламы за 30 дней: вложено ${money(totalCost)}, ВП ${money(totalProfit)}, сводный ROMI ${signed(totalCost?100*(totalProfit-totalCost)/totalCost:null)}.`
+      :'Рекламных кампаний в месяце нет.',
+    'Следующий шаг: закрыть замеры «после», проверить ERID у онлайн-размещений и не превышать 2,5% выручки.',
+  ].filter(Boolean).join('\n');
+  return {
+    ...base,month:ym,
+    successful:successful.map(p=>p.name),
+    failed:failed.map(p=>p.name),
+    measuring:measuring.map(p=>p.name),
+    romiNet:totalCost?100*(totalProfit-totalCost)/totalCost:null,
+    narrative,
+    document:'§ 5 / § 7 · Месячный отчёт',
+  };
+}

@@ -4,9 +4,8 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve,dirname,extname} from 'node:path';
 import {allStores,readStore,updateStore,importFeed,runSchedule,notices,saveStore} from './storage.mjs';
-import {answer,iso} from './public/core.js';
+import {iso,identifyGoal} from './public/core.js';
 import {readPushReports} from './push.mjs';
-import {analyzeStore} from './deepseek.mjs';
 import {projectMcpStore,syncPVBD} from './pvbd-sync.mjs';
 import {registerMcpStores} from './storage.mjs';
 import {latestClosedDay} from './pvbd-sync.mjs';
@@ -16,8 +15,10 @@ import {
 } from './public/analytics.js';
 import {toolCatalog,runTool} from './agent/tools.mjs';
 import {systemPrompt} from './agent/prompt.mjs';
+import {groundedReply} from './agent/chat.mjs';
 import {applyDerivedAnalytics,syncKilbilIntoStores,kilbilConfigured} from './kilbil-sync.mjs';
 import {searchPlatforms,vkSearchEnabled} from './vk-search.mjs';
+import {routeQuestion,analyzeStore} from './deepseek.mjs';
 
 const root=dirname(fileURLToPath(import.meta.url));
 const port=Number(process.env.PORT??8080);
@@ -156,7 +157,35 @@ async function serve(req,res){
   if(user.role==='none')return reply(res,401,{error:'Чтобы открыть доступные тебе магазины, войди на основном сайте.'});
   if(path==='/api/stores'&&req.method==='GET'){
     const stores=allStores().filter(s=>canRead(user,s.id)&&(!s.mcpBinding||demoEnabled||mcpStores.some(m=>m.id===s.id))).map(({id,name})=>({id,name}));
-    return reply(res,200,{stores,role:roleNames[user.role],demoAvailable:demoEnabled,syncStatus,capabilities:{uk:['marketing','leadership'].includes(user.role)||demoEnabled}});
+    return reply(res,200,{
+      stores,role:roleNames[user.role],demoAvailable:demoEnabled,syncStatus,
+      capabilities:{
+        uk:['marketing','leadership'].includes(user.role)||demoEnabled,
+        cluster:user.role==='cluster'||['marketing','leadership'].includes(user.role)||demoEnabled,
+      },
+    });
+  }
+  if(path==='/api/cluster'&&req.method==='GET'){
+    if(user.role!=='cluster'&&!['marketing','leadership'].includes(user.role)&&!demoEnabled){
+      return reply(res,403,{error:'Сравнение кластера доступно директору кластера и УК.'});
+    }
+    const visible=allStores().filter(s=>canRead(user,s.id)).map(enrichStore);
+    const metricIds=['revenue','new','return30','check','frequency','cardShare'];
+    const rows=visible.map(s=>{
+      const metrics=Object.fromEntries(metricIds.map(id=>{
+        const m=s.metrics?.find(x=>x.id===id);
+        return [id,m?{value:m.value,peer:m.peer,unit:m.unit,label:m.label}:null];
+      }));
+      return {
+        id:s.id,name:s.name,city:s.city,
+        revenueMonth:s.revenueMonth??null,spent:s.spent??null,
+        laggingGoal:identifyGoal(s),
+        warningZone:s.analytics?.warning?.zone??s.warning?.zone??null,
+        metrics,
+        promosActive:(s.promos??[]).filter(p=>['Запущена','Идёт замер'].includes(p.status)).length,
+      };
+    });
+    return reply(res,200,{stores:rows,asOf:iso(),document:'§ 2 / § 4 · Сравнение точек кластера'});
   }
   if(path==='/api/network'&&req.method==='GET'){
     if(!['marketing','leadership'].includes(user.role)&&!demoEnabled)return reply(res,403,{error:'Сетевая аналитика доступна УК.'});
@@ -186,12 +215,18 @@ async function serve(req,res){
   if(path==='/api/tools'&&req.method==='GET'){
     return reply(res,200,{tools:toolCatalog,systemPrompt,document:'Регламент · §11'});
   }
-  if(path==='/api/tools'&&req.method==='POST'&&(demoEnabled||['marketing','leadership'].includes(user.role))){
+  if(path==='/api/tools'&&req.method==='POST'&&(demoEnabled||['marketing','leadership','partner','cluster'].includes(user.role))){
     let data; try{data=await parse(req);}catch{return reply(res,400,{error:'Проверьте формат запроса.'});}
     const store=readStore(data?.storeId);
     if(!store||!canRead(user,store.id))return reply(res,404,{error:'Точка недоступна.'});
+    const writeTools=new Set(['create_promo','update_promo_status','evaluate_promo','create_promo_code']);
+    if(writeTools.has(data.tool)&&!(canWrite(user)||demoEnabled))return reply(res,403,{error:'Эта роль только читает инструменты.'});
     try{
       const result=runTool(data.tool,enrichStore(store),data.args??{},{pushReports:await readPushReports(store.id)});
+      if(result?.store&&writeTools.has(data.tool)){
+        const saved=saveStore(result.store);
+        return reply(res,200,{result:{...result,store:undefined},note:result.note,store:storePayload(saved)});
+      }
       return reply(res,200,{result});
     }catch(e){return reply(res,400,{error:e.message});}
   }
@@ -262,9 +297,17 @@ async function serve(req,res){
     const question=typeof data.question==='string'?data.question.trim():'';
     if(!question||question.length>1200)return reply(res,400,{error:'Введите вопрос до 1200 символов.'});
     const view=user.role==='guest'?guestStore(store):projectMcpStore(enrichStore(store));
-    if(demoEnabled||!process.env.DEEPSEEK_API_KEY)return reply(res,200,{reply:answer(view,question)});
-    try{return reply(res,200,{reply:await analyzeStore(question,view,answer(view,question))});}
-    catch(e){return reply(res,200,{reply:answer(view,question)});}
+    const pushReports=await readPushReports(store.id);
+    let intent=null;
+    try{intent=await routeQuestion(question);}catch{/* classify locally inside groundedReply */}
+    const grounded=groundedReply(view,question,{pushReports,intent});
+    if(demoEnabled||!process.env.DEEPSEEK_API_KEY)return reply(res,200,{reply:grounded});
+    try{
+      const polished=await analyzeStore(question,view,grounded);
+      return reply(res,200,{reply:{...polished,toolsUsed:grounded.toolsUsed,grounded:true}});
+    }catch{
+      return reply(res,200,{reply:grounded});
+    }
   }
   if(action==='change'){
     if(typeof data.action!=='string'||!data.input||typeof data.input!=='object')return reply(res,400,{error:'Проверьте параметры действия.'});

@@ -1,7 +1,7 @@
 
 import {mechanics,source} from './knowledge.js';
 import {checklists} from './checklists.js';
-import {goals,statuses,platforms,windows,num,money,percent,signed,date,addDays,calcRomi,evaluatePromo,answer,findPlatforms,changeStore,monthlyReport,onlineBlocked} from './core.js';
+import {goals,statuses,platforms,windows,num,money,percent,signed,date,addDays,calcRomi,evaluatePromo,answer,findPlatforms,changeStore,monthlyReportRich,budgetMix,compareChannels,onlineBlocked} from './core.js';
 import {summarizePushReaction} from './analytics.js';
 
 const $=(s,root=document)=>root.querySelector(s);
@@ -27,7 +27,7 @@ const field=(label,name,value='',type='text',opts={})=>{
 const check=(label,name,checked=false)=>'<label class="pm-check"><input type="checkbox" name="'+name+'"'+(checked?' checked':'')+'>'+h(label)+'</label>';
 const localKey='pivmaster-agent-v1';
 const configured=true;
-let store, stores=[], role='Кабинет партнёра', write=true, history=[], tab='', busy=false, noticeTimer, selectedPromo, budgetGroup=3000, budgetBlogger=10000, platform='Все площадки', modalSave, ukEnabled=false, network=null;
+let store, stores=[], role='Кабинет партнёра', write=true, history=[], tab='', busy=false, noticeTimer, selectedPromo, budgetGroup=3000, budgetBlogger=10000, platform='Все площадки', modalSave, ukEnabled=false, clusterEnabled=false, network=null, cluster=null;
 const partnerTabs=[
   ['chat','Чат с агентом','Показатели точки и механики из базы знаний сети'],
   ['library','Библиотека механик','Все механики А/Б/В с чек-листами внедрения'],
@@ -36,8 +36,11 @@ const partnerTabs=[
   ['funnel','Воронка','Конверсия новых покупателей по методике KilBil'],
   ['ltv','LTV','Ценность покупателя, CAC и потери от оттока'],
   ['bonuses','Бонусы','Экономика бонусной программы точки'],
-  ['romi','ROMI рекламы','Затраты, привлечение и окупаемость кампаний'],
+  ['romi','ROMI рекламы','Затраты, привлечение, каналы и бюджет 40/30/20/10'],
   ['social','Соцсети и блогеры','Локальные площадки, идеи и отслеживание размещений'],
+];
+const clusterTabs=[
+  ['cluster','Кластер','Сравнение точек директора кластера по ключевым метрикам'],
 ];
 const ukTabs=[
   ['bundles','Товарные связки','Совместные покупки и потенциал среднего чека'],
@@ -45,8 +48,12 @@ const ukTabs=[
   ['network','Бонусы сети','Клиентская база и бонусы по точкам'],
   ['uk-journal','Сводка акций сети','Что сработало по точкам · масштаб для УК'],
 ];
-const tabs=()=>ukEnabled?[...partnerTabs,...ukTabs]:partnerTabs;
-const defaultPrompts=['Как поднять выручку?','Как привлечь новых покупателей?','Посчитай ROMI листовок','Покажи эффективность пушей'];
+const tabs=()=>[
+  ...partnerTabs,
+  ...(clusterEnabled?clusterTabs:[]),
+  ...(ukEnabled?ukTabs:[]),
+];
+const defaultPrompts=['Как поднять выручку?','Как привлечь новых покупателей?','Посчитай ROMI листовок','Какой у нас маркетинговый бюджет?','Покажи эффективность пушей'];
 
 async function api(path,body) {
   const response=await fetch('./api/'+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
@@ -62,13 +69,18 @@ function notify(text) {
 }
 async function initialize() {
   const profile=await api('stores');
-  stores=profile.stores; role=profile.role; ukEnabled=Boolean(profile.capabilities?.uk);
+  stores=profile.stores; role=profile.role;
+  ukEnabled=Boolean(profile.capabilities?.uk);
+  clusterEnabled=Boolean(profile.capabilities?.cluster);
   if(!stores.length)throw new Error(profile.syncStatus||'Нет доступных точек MCP.');
   const preferred=stores.find(s=>s.id==='buzdyak')??stores[0];
   const data=await api('stores/'+encodeURIComponent(preferred.id));
   store={...data.store,pushReports:data.pushReports??[]}; write=data.write;
   if(ukEnabled){
     try{network=await api('network');}catch{network=null;}
+  }
+  if(clusterEnabled){
+    try{cluster=await api('cluster');}catch{cluster=null;}
   }
   $('#store-select').innerHTML=stores.map(s=>'<option value="'+h(s.id)+'"'+(s.id===preferred.id?' selected':'')+'>'+h(s.name)+'</option>').join('');
   $('#mode').textContent=store.demo||profile.demoAvailable?'Демо-данные':'Данные сети';
@@ -83,6 +95,14 @@ function resetChat() {
   $('#profile-store').textContent=store.name;
   const profileStrong=document.querySelector('.pm-profile strong');
   if(profileStrong) profileStrong.textContent=role;
+}
+function noticesStrip(){
+  const items=(store.notifications??[]).slice(0,6);
+  if(!items.length)return '';
+  return '<aside class="pm-alerts" aria-label="Уведомления плана">'+
+    '<div class="pm-alerts-head"><strong>Уведомления</strong><span class="pm-muted">замеры · предупреждения · месячный отчёт</span></div>'+
+    '<ul class="pm-alerts-list">'+items.map(n=>'<li><time>'+h(date(n.due))+'</time><span>'+h(n.text)+'</span></li>').join('')+
+    '</ul></aside>';
 }
 function render() {
   const list=tabs();
@@ -100,12 +120,13 @@ function render() {
     bonuses:renderBonuses,
     romi:renderRomi,
     social:renderSocial,
+    cluster:renderCluster,
     bundles:renderBundles,
     warning:renderWarning,
     network:renderNetwork,
     'uk-journal':renderUkJournal,
   };
-  $('#view').innerHTML=(views[tab]??renderChat)();
+  $('#view').innerHTML=noticesStrip()+(views[tab]??renderChat)();
 }
 function metricPanel() {
   const m=store.metrics.filter(x=>!x.hidden);
@@ -137,9 +158,11 @@ function recommendation(m) {
     (write?'<div class="pm-inline">'+button('Внедрить','promo',m.id)+'</div>':'')+'</article>';
 }
 function renderReply(r) {
+  const tools=(r.toolsUsed??[]).filter(t=>t.ok).map(t=>t.tool);
   return '<article class="pm-reply"><strong>'+h(r.title)+'</strong><p>'+h(r.body)+'</p>'+
     (r.knowledgeSources?.length?'<div class="pm-muted">Найдено в Outline<ul>'+r.knowledgeSources.map(({title,url})=>'<li><a href="'+h(url)+'" target="_blank" rel="noopener noreferrer">'+h(title)+'</a></li>').join('')+'</ul></div>':'')+
     (r.section?'<span title="'+h(r.source)+'">'+tag(r.section,'blue')+'</span><span class="pm-muted"> · '+h(r.source)+'</span>':'')+
+    (tools.length?'<div class="pm-tools"><span class="pm-muted">Инструменты §11:</span> '+tools.map(t=>tag(t,'blue')).join(' ')+'</div>':'')+
     (r.recommendations?.length?'<div class="pm-recs">'+r.recommendations.map(recommendation).join('')+'</div>':'')+
     (r.steps?.length?'<ul class="pm-list">'+r.steps.map(s=>'<li>'+h(s)+'</li>').join('')+'</ul>':'')+
     (r.tab||r.action?'<div class="pm-inline">'+(r.tab?button((tabs().find(x=>x[0]===r.tab)??[r.tab,r.tab])[1],'tab',r.tab,true):button('Подготовить черновик','push','',true))+'</div>':'')+'</article>';
@@ -345,7 +368,57 @@ function renderRomi(){
     '<p class="pm-muted">0% означает, что валовая прибыль покрыла вложения. Для кампаний по базе берём прирост выручки относительно контроля.</p></div>')+
     panel('Вывод агента','<div class="pm-pad pm-stack">'+(best?'<div class="pm-callout green"><strong>'+h(best[0].name)+'</strong><br>Самая низкая стоимость привлечения: '+h(money(best[1].cpa))+'. Возврат за 30 дней '+h(percent(best[1].retention,0))+'.</div>':'')+
     (completed.some(([,r])=>r[30].value<0)?'<div class="pm-callout red">'+h(completed.filter(([,r])=>r[30].value<0).map(([c])=>c.name).join(', '))+' · проверьте механику или смените канал.</div>':'')+
-    (!best?'<div class="pm-muted">Вывод появится после загрузки результатов.</div>':'')+'</div>')+'</div></div>';
+    (!best?'<div class="pm-muted">Вывод появится после загрузки результатов.</div>':'')+'</div>')+'</div>'+
+    renderBudgetMix()+renderChannelCompare()+'</div>';
+}
+function renderBudgetMix(){
+  const mix=budgetMix(store);
+  const bars=mix.buckets.map(b=>{
+    const pct=b.plan>0?Math.min(140,100*b.spent/b.plan):0;
+    const over=b.gap!=null&&b.gap<0;
+    return '<div class="pm-budget-row"><div class="pm-row"><strong>'+h(b.label)+'</strong><span>'+h(money(b.spent))+' / '+h(money(b.plan))+'</span></div>'+
+      '<div class="pm-budget-track"><span class="pm-budget-fill'+(over?' is-over':'')+'" style="width:'+pct+'%"></span></div></div>';
+  }).join('');
+  return panel('Бюджет 40 / 30 / 20 / 10',
+    '<div class="pm-pad">'+
+    (mix.overHardCap?'<div class="pm-callout red">Факт выше жёсткого потолка 2,5% выручки.</div>':
+      mix.overPlan?'<div class="pm-callout amber">Факт выше планового бюджета месяца.</div>':'')+
+    bars+
+    '<p class="pm-muted">План '+h(money(mix.plan))+' · учтено '+h(money(mix.spent))+' · ориентир 1,5–2,5% выручки.</p></div>',
+    '§ 8 · структура маркетингового бюджета');
+}
+function renderChannelCompare(){
+  const cmp=compareChannels(store);
+  if(!cmp.channels.length)return panel('Сравнение каналов',blank('Добавьте кампании с каналом и результатом.'));
+  return panel('Сравнение каналов',
+    table(['Канал','Кампаний','Вложения','Покупатели','CPA','Возврат 30 дн.','ROMI 30'],
+      cmp.channels.map(c=>[
+        h(c.channel),h(num(c.campaigns,0)),h(money(c.cost)),h(num(c.buyers,0)),
+        '<strong>'+h(money(c.cpa))+'</strong>',h(percent(c.retention30,0)),
+        '<span class="'+tone(c.avgRomi30)+'">'+h(signed(c.avgRomi30,'%',0))+'</span>',
+      ])),
+    cmp.bestCpa?'Лучший CPA: '+cmp.bestCpa.channel+' · '+money(cmp.bestCpa.cpa):'§ 8');
+}
+function renderCluster(){
+  const rows=cluster?.stores??[];
+  if(!rows.length)return panel('Кластер',blank('Нет точек для сравнения или срез ещё не загружен.'));
+  const zoneTone={red:'red',yellow:'amber',green:'green'};
+  return kpis([
+    ['Точек в срезе',num(rows.length),'доступны директору / УК'],
+    ['Отстают по цели',num(rows.filter(r=>r.laggingGoal).length),'identifyGoal по витрине'],
+    ['Красная зона',num(rows.filter(r=>r.warningZone==='red').length),'раннее предупреждение','pm-bad'],
+    ['Активных акций',num(rows.reduce((s,r)=>s+(r.promosActive??0),0)),'запущена / идёт замер'],
+  ])+panel('Сравнение точек кластера',
+    table(['Точка','Город','Выручка мес.','Новые','Возврат 30','Чек','Цель','Зона','Акции'],
+      rows.map(r=>[
+        h(r.name),h(r.city),h(money(r.revenueMonth)),
+        h(num(r.metrics?.new?.value)),h(percent(r.metrics?.return30?.value,0)),
+        h(money(r.metrics?.check?.value)),
+        r.laggingGoal?tag(r.laggingGoal+' · '+goals[r.laggingGoal],'amber'):tag('в норме','green'),
+        r.warningZone?tag(r.warningZone,zoneTone[r.warningZone]??''):'—',
+        h(num(r.promosActive,0)),
+      ])),
+    'Медианы peer заполняются планировщиком · похожие точки');
 }
 function renderSocial(){
   const groups=findPlatforms(store,'groups',budgetGroup);
@@ -469,10 +542,21 @@ function pushForm(){
     }});
 }
 function reportForm(month=store.asOf.slice(0,7)) {
-  const report=monthlyReport(store,month);
-  show('Отчёт за месяц',field('Месяц','month',month,'month',{wide:true})+detail([['Акций',report.promos],['Рекламных кампаний',report.campaigns],['С замером за 30 дней',report.verified],['Суммарный ROMI',signed(report.romi)],['Масштабировать',report.successful.join(', ')||'—']])+
+  const report=monthlyReportRich(store,month);
+  show('Отчёт за месяц',field('Месяц','month',month,'month',{wide:true})+
+    detail([
+      ['Акций',report.promos],
+      ['Рекламных кампаний',report.campaigns],
+      ['С замером за 30 дней',report.verified],
+      ['Сводный ROMI',signed(report.romiNet??report.romi)],
+      ['Масштабировать',report.successful.join(', ')||'—'],
+      ['Снять / пересмотреть',(report.failed??[]).join(', ')||'—'],
+      ['Идёт замер',(report.measuring??[]).join(', ')||'—'],
+    ])+
+    '<div class="pm-callout">'+h(report.narrative).replace(/\n/g,'<br>')+'</div>'+
     ((store.notifications??[]).some(n=>n.due.startsWith(month))?'<strong>Уведомления</strong><ul class="pm-list">'+store.notifications.filter(n=>n.due.startsWith(month)).map(n=>'<li>'+h(date(n.due))+' · '+h(n.text)+'</li>').join('')+'</ul>':'')+
-    '<strong>Наступившие даты замеров</strong><ul class="pm-list">'+(report.due.map(p=>'<li>'+h(date(p.day))+' · '+h(p.name)+'</li>').join('')||'<li>Нет</li>')+'</ul>',{label:'Показать',save:input=>reportForm(input.month)});
+    '<strong>Наступившие даты замеров</strong><ul class="pm-list">'+(report.due.map(p=>'<li>'+h(date(p.day))+' · '+h(p.name)+'</li>').join('')||'<li>Нет</li>')+'</ul>',
+    {label:'Показать',save:input=>reportForm(input.month)});
 }
 const actions={
   tab:value=>{if(location.hash!=='#'+value)location.hash=value;else render();},ask,
@@ -563,6 +647,7 @@ $('#store-select').addEventListener('change',async e=>{
     const data=await api('stores/'+encodeURIComponent(id));
     store={...data.store,pushReports:data.pushReports??[]};write=data.write;
     if(ukEnabled){try{network=await api('network');}catch{/* keep previous */}}
+    if(clusterEnabled){try{cluster=await api('cluster');}catch{/* keep previous */}}
     resetChat();render();
     if((store.pushReports??[]).length)location.hash='#pushes';
   }

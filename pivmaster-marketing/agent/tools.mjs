@@ -3,8 +3,9 @@
  * LLM не считает «в уме» — все цифры идут через эти функции.
  */
 import {
-  goals, statuses, calcRomi, evaluatePromo, findPlatforms, changeStore,
-  searchKnowledge, recommend, identifyGoal, date, money, percent, num, signed, addDays,
+  goals, calcRomi, evaluatePromo, findPlatforms, changeStore,
+  searchKnowledge, recommend, identifyGoal, addDays,
+  compareChannels, budgetMix, monthlyReportRich,
 } from '../public/core.js';
 import {mechanics, source} from '../public/knowledge.js';
 import {checklists} from '../public/checklists.js';
@@ -35,6 +36,10 @@ export const toolCatalog = [
   {name: 'get_push_reports', description: 'История пушей точки и отклик'},
   {name: 'get_early_warning', description: 'Сигналы раннего предупреждения'},
   {name: 'get_bundles', description: 'Товарные связки'},
+  {name: 'compare_channels', description: 'Сравнение каналов привлечения по CPA и ROMI 30'},
+  {name: 'get_budget_mix', description: 'Бюджет маркетинга 40/30/20/10'},
+  {name: 'get_monthly_report', description: 'Месячный отчёт точки: акции, ROMI, следующие шаги'},
+  {name: 'diagnose', description: 'Полная диагностика точки с рекомендациями TABLE 4'},
 ];
 
 export function get_store_metrics(store, period = '8w') {
@@ -230,6 +235,18 @@ export function get_bundles(store) {
   return store.analytics?.bundles ?? buildBundles(store.bundles, {margin: store.margin});
 }
 
+export function compare_channels(store) {
+  return compareChannels(store);
+}
+
+export function get_budget_mix(store) {
+  return budgetMix(store);
+}
+
+export function get_monthly_report(store, month) {
+  return monthlyReportRich(store, month);
+}
+
 export function diagnose(store) {
   const goal = identifyGoal(store);
   const metrics = get_store_metrics(store);
@@ -291,6 +308,9 @@ export function runTool(name, store, args = {}, extras = {}) {
     case 'get_early_warning': return get_early_warning(store);
     case 'get_bundles': return get_bundles(store);
     case 'diagnose': return diagnose(store);
+    case 'compare_channels': return compare_channels(store);
+    case 'get_budget_mix': return get_budget_mix(store);
+    case 'get_monthly_report': return get_monthly_report(store, args.month);
     default: throw new Error('Неизвестный инструмент: ' + name);
   }
 }

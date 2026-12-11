@@ -1,7 +1,7 @@
 import {readFile, mkdir, writeFile, rename, rm} from 'node:fs/promises';
 import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {importFeed, readStore, allStores} from './storage.mjs';
+import {importFeed, readStore, allStores, runSchedule, applyPeerMedians} from './storage.mjs';
 import {db} from './storage.mjs';
 import {summarize, reportFile} from './push.mjs';
 import {demo} from './public/data.js';
@@ -84,6 +84,14 @@ await rename(tmp, reportFile).catch(async () => {
   await writeFile(reportFile, JSON.stringify(report), {mode: 0o644});
   await rm(tmp, {force: true});
 });
+
+try {
+  applyPeerMedians(allStores());
+  const schedule = runSchedule(demo.asOf || '2026-11-09');
+  console.log('Планировщик: notices=' + schedule.notices + ', autoMeasures=' + schedule.autoMeasures);
+} catch (e) {
+  console.warn('Планировщик демо: ' + e.message);
+}
 
 console.log('Демо-точки: ' + allStores().map(s => s.id).join(', '));
 console.log('Уфа · акций в журнале: ' + (readStore('ufa-demo')?.promos?.length ?? 0));
