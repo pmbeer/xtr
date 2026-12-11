@@ -1,0 +1,237 @@
+{
+  "stores": [
+    {
+      "id": "ufa-demo",
+      "name": "Уфа · партнёрская точка",
+      "city": "Уфа",
+      "asOf": "2026-11-09",
+      "revenueMonth": 2000000,
+      "budgetRate": 0.015,
+      "spent": 18400,
+      "margin": 0.38,
+      "conversion": 0.0025,
+      "revenuePerBuyer": 720,
+      "metrics": [
+        {"id": "new", "goal": "А", "label": "Новых карт в месяц", "value": 96, "peer": 90, "previous": 92, "year": 84, "unit": ""},
+        {"id": "return30", "goal": "А", "label": "Возврат новых за 30 дней", "value": 34, "peer": 38, "previous": 36, "year": 35, "unit": "%"},
+        {"id": "rating", "goal": "А", "label": "Рейтинг Яндекс", "value": 4.5, "peer": 4.6, "previous": 4.5, "year": 4.4, "unit": ""},
+        {"id": "frequency", "goal": "Б", "label": "Покупок на клиента", "value": 2.4, "peer": 3, "previous": 2.5, "year": 2.6, "unit": ""},
+        {"id": "retention", "goal": "Б", "label": "Возврат в следующем месяце", "value": 49, "peer": 51, "previous": 50, "year": 48, "unit": "%"},
+        {"id": "atRisk", "goal": "Б", "label": "Постоянных под угрозой", "value": 186, "peer": null, "previous": 164, "year": 158, "unit": ""},
+        {"id": "check", "goal": "В", "label": "Средний чек", "value": 640, "peer": 705, "previous": 643, "year": 610, "unit": "₽"},
+        {"id": "items", "goal": "В", "label": "Строк в чеке", "value": 2.1, "peer": 2.6, "previous": 2.1, "year": 2.2, "unit": ""},
+        {"id": "snacks", "goal": "В", "label": "Чеков с закуской", "value": 31, "peer": 46, "previous": 31, "year": 32, "unit": "%"}
+      ],
+      "segments": [
+        {"name": "Новые", "count": 96, "share": 8},
+        {"name": "Постоянные", "count": 752, "share": 58},
+        {"name": "Иногда", "count": 364, "share": 20},
+        {"name": "Под угрозой", "count": 186, "share": 9},
+        {"name": "Уснувшие", "count": 128, "share": 3},
+        {"name": "Потерянные", "count": 210, "share": 1},
+        {"name": "Вахтовики", "count": 32, "share": 1}
+      ],
+      "funnel": {
+        "period": "когорта октябрь 2026",
+        "N0": 1000, "N1": 800, "N2": 400, "N3": 300, "N4": 240,
+        "lostFromN4": 48, "avgCheck": 650, "targetFrequency": 1,
+        "targets": {"N1": 80, "N2": 65, "N3": 75, "N4": 80}
+      },
+      "ltv": {
+        "margin": 0.38,
+        "buyers30": 200, "revenue30": 390000,
+        "buyers90": 200, "revenue90": 900000,
+        "buyers180": 180, "revenue180": 1620000,
+        "buyers365": 160, "revenue365": 2880000,
+        "cac": 300, "targetLtvCac": 3,
+        "lostBuyers": 100, "lostAvgCheck": 650, "lostFrequency": 3,
+        "valueTiers": {"vip": 38, "high": 112, "mid": 226, "low": 376}
+      },
+      "bonuses": {
+        "period": "октябрь 2026",
+        "registrations": 100,
+        "cardShare": 45,
+        "avgCheckCard": 750,
+        "avgCheckNoCard": 550,
+        "frequency": 3,
+        "return30": 60,
+        "valuePerReg90": 4500,
+        "margin": 0.38,
+        "bonusAccrued": 82000,
+        "bonusRedeemed": 32800,
+        "bonusBurned": 4100,
+        "bonusBalance": 186000,
+        "positiveBalance": 940,
+        "activeBuyers": 1240,
+        "lostBuyers": 210,
+        "targetRegistrations": 150,
+        "levels": [
+          {"name": "2%", "buyers": 620, "avgCheck": 610, "frequency": 2.1, "churn": 12},
+          {"name": "3%", "buyers": 410, "avgCheck": 740, "frequency": 2.8, "churn": 8},
+          {"name": "5%", "buyers": 210, "avgCheck": 910, "frequency": 3.4, "churn": 4}
+        ]
+      },
+      "bundles": [
+        {"primary": "Розлив", "secondary": "Рыба", "baseChecks": 3000, "jointChecks": 900, "attachPrice": 250, "attachMargin": 0.4, "buyersPrimary": 2000, "buyersBoth": 700},
+        {"primary": "Розлив", "secondary": "Снеки", "baseChecks": 3000, "jointChecks": 1200, "attachPrice": 120, "attachMargin": 0.45, "buyersPrimary": 2000, "buyersBoth": 1100},
+        {"primary": "Шаурма", "secondary": "Напиток", "baseChecks": 800, "jointChecks": 280, "attachPrice": 90, "attachMargin": 0.5, "buyersPrimary": 520, "buyersBoth": 190}
+      ],
+      "warning": {
+        "revenueChange": -4.2,
+        "profitChange": -2.1,
+        "checksChange": -3.5,
+        "lostChange": 12,
+        "newChange": -8,
+        "checkChange": -0.5,
+        "daysWithoutMarketing": 12,
+        "budgetShare": 0.92,
+        "revenueLoss": 84000
+      },
+      "groups": [
+        {"name": "Типичный район", "city": "Уфа", "platform": "ВКонтакте", "subs": 12400, "views": 2700, "local": 90, "adult": 97, "price": 800, "engagement": 5.5, "fraud": false, "days": 2}
+      ],
+      "bloggers": [
+        {"name": "Иван", "city": "Уфа", "platform": "ВКонтакте", "subs": 18400, "views": 12400, "local": 64, "adult": 96, "price": 8000, "engagement": 4.9, "fraud": false}
+      ],
+      "ideas": [
+        {"name": "Мангал на выходные", "format": "Уголь и закуски", "seconds": 50, "steps": ["Список", "Набор", "Промокод"], "videos": 0}
+      ]
+    },
+    {
+      "id": "buzdyak",
+      "name": "Буздяк",
+      "city": "Буздяк",
+      "asOf": "2026-12-05",
+      "revenueMonth": 1450000,
+      "budgetRate": 0.02,
+      "spent": 22100,
+      "margin": 0.38,
+      "conversion": 0.003,
+      "revenuePerBuyer": 680,
+      "metrics": [
+        {"id": "new", "goal": "А", "label": "Новых карт в месяц", "value": 64, "peer": 72, "previous": 71, "year": 58, "unit": ""},
+        {"id": "return30", "goal": "А", "label": "Возврат новых за 30 дней", "value": 41, "peer": 38, "previous": 39, "year": 36, "unit": "%"},
+        {"id": "frequency", "goal": "Б", "label": "Покупок на клиента", "value": 2.7, "peer": 3, "previous": 2.8, "year": 2.6, "unit": ""},
+        {"id": "retention", "goal": "Б", "label": "Возврат в следующем месяце", "value": 52, "peer": 51, "previous": 53, "year": 49, "unit": "%"},
+        {"id": "atRisk", "goal": "Б", "label": "Постоянных под угрозой", "value": 142, "peer": null, "previous": 118, "year": 110, "unit": ""},
+        {"id": "check", "goal": "В", "label": "Средний чек", "value": 615, "peer": 680, "previous": 628, "year": 590, "unit": "₽"},
+        {"id": "items", "goal": "В", "label": "Строк в чеке", "value": 2.0, "peer": 2.5, "previous": 2.1, "year": 2.0, "unit": ""},
+        {"id": "snacks", "goal": "В", "label": "Чеков с закуской", "value": 28, "peer": 44, "previous": 29, "year": 30, "unit": "%"}
+      ],
+      "segments": [
+        {"name": "Постоянные", "count": 510, "share": 55},
+        {"name": "Под угрозой", "count": 142, "share": 11},
+        {"name": "Уснувшие", "count": 96, "share": 4},
+        {"name": "Потерянные", "count": 188, "share": 2},
+        {"name": "Новые", "count": 64, "share": 7}
+      ],
+      "funnel": {
+        "period": "когорта сентябрь 2026",
+        "N0": 420, "N1": 310, "N2": 155, "N3": 118, "N4": 92,
+        "lostFromN4": 21, "avgCheck": 615, "targetFrequency": 1
+      },
+      "ltv": {
+        "margin": 0.38,
+        "buyers30": 64, "revenue30": 98000,
+        "buyers90": 64, "revenue90": 268800,
+        "buyers180": 58, "revenue180": 470000,
+        "buyers365": 50, "revenue365": 820000,
+        "cac": 280, "lostBuyers": 188, "lostAvgCheck": 620, "lostFrequency": 2.7
+      },
+      "bonuses": {
+        "period": "ноябрь 2026",
+        "registrations": 64,
+        "cardShare": 38,
+        "avgCheckCard": 690,
+        "avgCheckNoCard": 540,
+        "frequency": 2.7,
+        "return30": 41,
+        "valuePerReg90": 4200,
+        "margin": 0.38,
+        "bonusAccrued": 41000,
+        "bonusRedeemed": 15200,
+        "bonusBurned": 1800,
+        "bonusBalance": 92000,
+        "positiveBalance": 480,
+        "activeBuyers": 780,
+        "lostBuyers": 188,
+        "targetRegistrations": 90,
+        "levels": [
+          {"name": "2%", "buyers": 410, "avgCheck": 580, "frequency": 2.0, "churn": 14},
+          {"name": "3%", "buyers": 250, "avgCheck": 700, "frequency": 2.7, "churn": 9},
+          {"name": "5%", "buyers": 120, "avgCheck": 860, "frequency": 3.2, "churn": 5}
+        ]
+      },
+      "bundles": [
+        {"primary": "Розлив", "secondary": "Рыба", "baseChecks": 2200, "jointChecks": 396, "attachPrice": 240, "attachMargin": 0.4, "buyersPrimary": 1400, "buyersBoth": 350},
+        {"primary": "Розлив", "secondary": "Снеки", "baseChecks": 2200, "jointChecks": 704, "attachPrice": 110, "attachMargin": 0.45, "buyersPrimary": 1400, "buyersBoth": 620}
+      ],
+      "warning": {
+        "revenueChange": -11.5,
+        "profitChange": -7.2,
+        "checksChange": -13.0,
+        "lostChange": 18,
+        "newChange": -22,
+        "checkChange": 1.8,
+        "daysWithoutMarketing": 38,
+        "budgetShare": 1.52,
+        "revenueLoss": 168000,
+        "recommendations": [
+          "Вернуть потеряшек сегментом 31+/61+ с контролем 20%",
+          "Запустить локальное привлечение с промокодом без рекламы пива",
+          "Поднять долю чеков с закуской палетой у кассы"
+        ]
+      },
+      "bonusAnomalies": [
+        {"type": "manual_accrual", "severity": "Ручное начисление > 2 000 бонусов за день", "value": 3200, "day": "2026-11-28"}
+      ]
+    },
+    {
+      "id": "mikhailovka",
+      "name": "Михайловка",
+      "city": "Михайловка",
+      "asOf": "2026-12-05",
+      "revenueMonth": 2100000,
+      "budgetRate": 0.015,
+      "spent": 9000,
+      "margin": 0.37,
+      "metrics": [
+        {"id": "new", "goal": "А", "label": "Новых карт в месяц", "value": 48, "peer": 70, "previous": 64, "year": 55, "unit": ""},
+        {"id": "frequency", "goal": "Б", "label": "Покупок на клиента", "value": 2.1, "peer": 3, "previous": 2.4, "year": 2.5, "unit": ""},
+        {"id": "check", "goal": "В", "label": "Средний чек", "value": 598, "peer": 680, "previous": 620, "year": 605, "unit": "₽"},
+        {"id": "snacks", "goal": "В", "label": "Чеков с закуской", "value": 18, "peer": 44, "previous": 22, "year": 24, "unit": "%"}
+      ],
+      "segments": [
+        {"name": "Потерянные", "count": 310, "share": 4},
+        {"name": "Под угрозой", "count": 220, "share": 12},
+        {"name": "Постоянные", "count": 640, "share": 50}
+      ],
+      "funnel": {"period": "когорта август 2026", "N0": 500, "N1": 320, "N2": 120, "N3": 70, "N4": 40, "avgCheck": 598},
+      "ltv": {
+        "margin": 0.37,
+        "buyers90": 80, "revenue90": 280000, "cac": 410,
+        "lostBuyers": 310, "lostAvgCheck": 590, "lostFrequency": 2.1
+      },
+      "bonuses": {
+        "registrations": 48, "cardShare": 27, "avgCheckCard": 660, "avgCheckNoCard": 520,
+        "frequency": 2.1, "return30": 28, "valuePerReg90": 3500, "margin": 0.37,
+        "bonusAccrued": 28000, "bonusRedeemed": 16800, "bonusBurned": 900, "bonusBalance": 74000,
+        "activeBuyers": 690, "lostBuyers": 310
+      },
+      "bundles": [
+        {"primary": "Розлив", "secondary": "Рыба", "baseChecks": 3500, "jointChecks": 630, "attachPrice": 250, "attachMargin": 0.4, "buyersPrimary": 1800, "buyersBoth": 400}
+      ],
+      "warning": {
+        "revenueChange": -16,
+        "profitChange": -12,
+        "checksChange": -18,
+        "lostChange": 23,
+        "newChange": -25,
+        "checkChange": 2.4,
+        "daysWithoutMarketing": 45,
+        "budgetShare": 0.43,
+        "revenueLoss": 400000
+      }
+    }
+  ]
+}

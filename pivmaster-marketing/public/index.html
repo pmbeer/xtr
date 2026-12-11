@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="ИИ-маркетолог ПивМастер. Показатели точки, акции, ROMI и локальные площадки.">
+  <title>ИИ-маркетолог · ПивМастер</title>
+  <link rel="stylesheet" href="./brand.css">
+  <link rel="stylesheet" href="./themes.css">
+  <link rel="stylesheet" href="./marketing.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="pm-shell">
+    <aside class="pm-sidebar">
+      <div class="pm-brand"><i class="pm-brand-mark" aria-hidden="true">✦</i><span>ПИВМАСТЕР<small>Коммерческий кабинет</small></span></div>
+      <nav class="pm-sidenav" aria-label="Разделы кабинета">
+        <span><i>⌂</i>Главная</span><span><i>▤</i>Розница</span><span><i>◇</i>ИПР</span><span><i>▥</i>Аналитика</span><span><i>₽</i>Финансы</span>
+        <a href="#chat" aria-current="page"><i>▣</i>Маркетинг</a>
+        <span><i>◈</i>Кухня</span><span><i>◷</i>Оперативка</span><span><i>⚙</i>Настройки</span>
+      </nav>
+      <div class="pm-profile"><span class="pm-avatar">П</span><div><strong>Кабинет партнёра</strong><small id="profile-store"></small></div></div>
+    </aside>
+    <main class="pm-main">
+      <div class="pm-top"><div class="pm-breadcrumb">Маркетинг <span>/</span> ИИ-маркетолог</div><div class="pm-store"><label for="store-select">Точка</label><select id="store-select"></select><span id="mode" class="pm-tag"></span></div></div>
+      <header class="pm-pagehead"><div><h1>ИИ-маркетолог</h1><p id="subtitle"></p></div><button type="button" class="pm-btn pm-secondary" id="report">Отчёт за месяц</button></header>
+      <nav id="tabs" class="pm-tabs" aria-label="Разделы ИИ-маркетолога"></nav>
+      <div id="view" aria-live="polite"></div>
+    </main>
+  </div>
+  <dialog id="dialog" class="pm-dialog"></dialog>
+  <div id="notice" class="pm-notice" role="status" hidden></div>
+</body>
+</html>
