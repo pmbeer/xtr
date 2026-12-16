@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConfigDumpInfo xmlns="http://v8.1c.ru/8.3/xcf/dumpinfo" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" format="Hierarchical" version="2.20">
+	<ConfigVersions>
+		<Metadata name="CommonModule.пкр_КартинкаРМК" id="a1e8c4f2-6b9d-4e71-9c35-2f0d8a7b5e41" configVersion="1111111111111111111111111111111111111111"/>
+		<Metadata name="CommonModule.пкр_КартинкаРМК.Module" id="a1e8c4f2-6b9d-4e71-9c35-2f0d8a7b5e41.0" configVersion="2222222222222222222222222222222222222222"/>
+		<Metadata name="Configuration.ПолноэкраннаяКартинкаРМК" id="8ecf8342-8ab0-46ed-bc57-5f7b4747b37c" configVersion="3333333333333333333333333333333333333333"/>
+		<Metadata name="DataProcessor.РабочееМестоКассира" id="42ffa7f1-d4f4-44a0-83c9-28270da70077" configVersion="4444444444444444444444444444444444444444"/>
+		<Metadata name="DataProcessor.РабочееМестоКассира.Form.ФормаБлокировкиКСО" id="48c747ba-dd84-4e6a-87c4-27768d9906bb" configVersion="5555555555555555555555555555555555555555"/>
+		<Metadata name="DataProcessor.РабочееМестоКассира.Form.ФормаБлокировкиКСО.Form" id="48c747ba-dd84-4e6a-87c4-27768d9906bb.0" configVersion="6666666666666666666666666666666666666666"/>
+		<Metadata name="DataProcessor.РабочееМестоКассира.Form.ФормаРМК" id="c02656de-d8d8-4858-b5d4-0349111dde40" configVersion="7777777777777777777777777777777777777777"/>
+		<Metadata name="DataProcessor.РабочееМестоКассира.Form.ФормаРМК.Form" id="c02656de-d8d8-4858-b5d4-0349111dde40.0" configVersion="8888888888888888888888888888888888888888"/>
+		<Metadata name="Language.Русский" id="df5f2526-4c75-4708-a952-4eb44f572611" configVersion="9999999999999999999999999999999999999999"/>
+		<Metadata name="Role.пкр_ОсновнаяРоль" id="8faf18ed-7bb0-4fee-9fea-93017536ff83" configVersion="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"/>
+		<Metadata name="Role.пкр_ОсновнаяРоль.Rights" id="8faf18ed-7bb0-4fee-9fea-93017536ff83.0" configVersion="bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"/>
+	</ConfigVersions>
+</ConfigDumpInfo>
