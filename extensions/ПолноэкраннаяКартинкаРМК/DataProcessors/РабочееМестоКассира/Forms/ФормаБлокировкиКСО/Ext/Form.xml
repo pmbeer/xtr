@@ -4,8 +4,8 @@
 		<Autofill>false</Autofill>
 	</AutoCommandBar>
 	<Events>
-		<Event name="OnCreateAtServer" callType="After">пкр_ПриСозданииНаСервереПосле</Event>
-		<Event name="OnOpen" callType="After">пкр_ПриОткрытииПосле</Event>
+		<Event name="OnCreateAtServer" callType="After">пкр_ПриСозданииНаСервереПослеСобытие</Event>
+		<Event name="OnOpen" callType="After">пкр_ПриОткрытииПослеСобытие</Event>
 	</Events>
 	<Attributes/>
 	<BaseForm version="2.20">
